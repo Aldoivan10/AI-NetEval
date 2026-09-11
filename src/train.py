@@ -30,23 +30,19 @@ validation_ds = validation_ds.cache().prefetch(buffer_size=tf.data.AUTOTUNE)
 img = aiutil.get_first_img(train_ds)
 # Creamos el modelo
 model = keras.Sequential(
-    [
-        # Funciones de data augmented
-        keras.layers.Input(shape=img.shape),
-        # Capa para randomizar una traslación
-        keras.layers.RandomTranslation(0.1, 0.1, fill_mode="constant", fill_value=255),
-        # Capara para randomizar una rotación
-        keras.layers.RandomRotation(0.1, fill_mode="constant", fill_value=255),
-        # Capa para randomizar un zoom
-        keras.layers.RandomZoom(0.1, fill_mode="constant", fill_value=255),
-        keras.layers.RandomBrightness(0.1),  # Capa para randomizar el brillo
-        # Agregamos una capa para randomizar un contraste
-        keras.layers.RandomContrast(0.1),
-        # Capa de normalización, pasar valores de 0-255 a 0-1
-        keras.layers.Rescaling(1.0 / 255),
-    ]
-    if config.DATA_AUGMENTED
-    else [keras.layers.Input(shape=img.shape)]
+    [keras.layers.Input(shape=img.shape)]
+    + (
+        [
+            keras.layers.RandomTranslation(0.1, 0.1, fill_mode="constant", fill_value=255),
+            keras.layers.RandomRotation(0.1, fill_mode="constant", fill_value=255),
+            keras.layers.RandomZoom(0.1, fill_mode="constant", fill_value=255),
+            keras.layers.RandomBrightness(0.1),
+            keras.layers.RandomContrast(0.1),
+            keras.layers.Rescaling(1.0 / 255),
+        ]
+        if config.DATA_AUGMENTED
+        else [keras.layers.Rescaling(1.0 / 255)]
+    )
     + [
         keras.layers.Conv2D(32, 3, activation=config.ACTIVATION_FUNCTION),
         keras.layers.BatchNormalization(),
