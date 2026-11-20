@@ -44,6 +44,9 @@ SRC_PATH # Ruta donde se encuentran las imágenes tanto de entrenamiento como de
 MODEL_NAME # Nombre que tendrá el modelo
 IMG_SIZE # Medida estandar para los exámenes escaneados (si no se cumple se redimencionan)
 IMG_CONTOUR_TARGET_SIZE # Alto mínimo que tiene un recuadro con respuestas en el exámen escaneado
+SEED # Semilla aleatoria para controlar la mezcla de los datos y la división entre conjuntos
+OPTIMIZER # Optimizador utilizado para compilar la red neuronal, se recomienda adam para efectos practicos, y usar sgd/adamw para tratar de mejorar la red
+METRICS # Métricas de evaluación de la red, [accuracy] si las clases tienen una cantidad similar de imágenes, [Precision, Recall y AU] Si tienes clases desbalanceadas (por ejemplo, 95% de imágenes sanas y 5% con anomalías)
 ```
 
 - `dataset.py` es el archivo para crear un dataset a partir de la imagen de un examen contestado por una persona.

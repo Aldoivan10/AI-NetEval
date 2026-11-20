@@ -1,13 +1,18 @@
+from typing import Annotated
 from pathlib import Path
-from pydantic_settings import BaseSettings
+from pydantic_settings import BaseSettings, NoDecode
 from functools import cached_property
-from pydantic import computed_field
+from pydantic import computed_field, BeforeValidator
+from keras.optimizers import Adam, AdamW, SGD, Optimizer
 
 
-def parse_comma_tuple(v: str | tuple) -> tuple:
+def parse_comma_list(v: str | tuple):
     if isinstance(v, str):
-        return tuple(v.split(","))
+        return [item.strip() for item in v.split(",") if item.strip()]
     return v
+
+
+CommaSeparatedList = Annotated[list[str], NoDecode, BeforeValidator(parse_comma_list)]
 
 
 class Settings(BaseSettings):
@@ -20,6 +25,10 @@ class Settings(BaseSettings):
     IMG_SIZE: tuple[int, int] = (1128, 1226)
     # Tamaño mínimo de los recuadros de las respuestas
     IMG_CONTOUR_TARGET_SIZE: int = 600
+    # Semilla aleatoria para controlar la mezcla de los datos y la división entre conjuntos
+    SEED: int = 123
+    OPTIMIZER: str = "adam"
+    METRICS: CommaSeparatedList = ["accuracy"]
 
     @computed_field
     @cached_property
@@ -45,6 +54,24 @@ class Settings(BaseSettings):
     @cached_property
     def MODEL(self) -> Path:
         return self.MODEL_PATH / self.MODEL_NAME
+
+    @computed_field
+    @cached_property
+    def BUILD_OPTIMIZER(self) -> Optimizer:
+        match self.OPTIMIZER:
+            case "adam":
+                """  Ajusta tasas de aprendizaje de forma adaptativa por parámetro combinando momentos, siendo una opción general frecuente para convergencia """
+                return Adam()
+            case "adamw":
+                """  Ideal si la CNN tiende a memorizar los datos de entrenamiento y necesitas mejor generalización """
+                return AdamW()
+            case "sgd":
+                """  Actualiza los parámetros paso a paso en dirección opuesta al gradiente; puede apoyarse en momentum para acelerar y suavizar el avance. """
+                # La inercia (0.9) le permite cruzar zonas planas y escapar de mínimos locales pobres.
+                # "Mira hacia adelante" antes de dar el paso, frenando a tiempo para no pasarse del mínimo óptimo.
+                return SGD(momentum=0.9, nesterov=True)
+            case _:
+                return Adam()
 
     model_config = {"env_file": ".env.local"}
 

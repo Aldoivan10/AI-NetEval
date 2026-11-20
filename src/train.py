@@ -9,7 +9,7 @@ import tensorflow as tf
 # Obtenemos un dataset de entrenamiento.
 train_ds, validation_ds = keras.preprocessing.image_dataset_from_directory(
     config.TRAIN_PATH,
-    seed=123,
+    seed=config.SEED,
     subset="both",
     validation_split=0.2,
     color_mode="grayscale",
@@ -33,7 +33,9 @@ model = keras.Sequential(
     [keras.layers.Input(shape=img.shape)]
     + (
         [
-            keras.layers.RandomTranslation(0.1, 0.1, fill_mode="constant", fill_value=255),
+            keras.layers.RandomTranslation(
+                0.1, 0.1, fill_mode="constant", fill_value=255
+            ),
             keras.layers.RandomRotation(0.1, fill_mode="constant", fill_value=255),
             keras.layers.RandomZoom(0.1, fill_mode="constant", fill_value=255),
             keras.layers.RandomBrightness(0.1),
@@ -64,7 +66,9 @@ model = keras.Sequential(
 )
 # Compilamos el modelo
 model.compile(
-    optimizer="adam", loss="sparse_categorical_crossentropy", metrics=["accuracy"]
+    optimizer=config.BUILD_OPTIMIZER,
+    loss="sparse_categorical_crossentropy",
+    metrics=config.METRICS,
 )
 # Guardamos la estructura del modelo (Solo para revisiones)
 aitest.save_summary(config.MODEL_PATH, model)
