@@ -13,4 +13,8 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["matplotlib>=3.10.9", "scikit-learn>=1.8.0", "ty>=0.0.35"]
+dev = [
+    "matplotlib>=3.10.9",
+    "scikit-learn>=1.8.0",
+    "ty>=0.0.35",
+]

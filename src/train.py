@@ -1,6 +1,8 @@
 from util import aitest
 from util import aiutil
+from util import aistats
 from config.settings import config
+import numpy as np
 
 import json
 import keras
@@ -20,7 +22,7 @@ validation_ds: tf.data.Dataset
 
 # Mostramos una imagen para validar el dataset (Solo para pruebas)
 img = aiutil.get_first_img(train_ds)
-aitest.to_img(img).show()
+# aitest.to_img(img).show()
 # Obtenemos los nombres de las clasificaciones
 class_names = train_ds.class_names
 # Optimizamos la lectura y preparación de los datos
@@ -78,16 +80,35 @@ best = keras.callbacks.ModelCheckpoint(config.MODEL, save_best_only=True)
 stopping = keras.callbacks.EarlyStopping(patience=15, restore_best_weights=True)
 # Callback para guardar el log (Solo para revisiones, se puede omitir)
 logger = keras.callbacks.CSVLogger(config.MODEL_PATH / "train.log")
-# Número de epocas
-epochs = 50
+# Callback para medir el tiempo que tarda cada época de entrenamiento
+timing = aistats.TimingCallback()
 # Entrenamos el modelo
 history = model.fit(
     train_ds,
     validation_data=validation_ds,
-    epochs=epochs,
+    epochs=config.EPOCHS,
     validation_batch_size=32,
-    callbacks=[stopping, logger, best],
+    callbacks=[stopping, logger, best, timing],
 )
 # Guardamos el historial (Solo para revisiones)
 with open(config.MODEL_PATH / "history.json", "w") as file:
     json.dump(history.history, file)
+
+# Se guarda los resultados del mejor modelo (Solo para revisiones)
+with open(config.MODEL_PATH / "summary.txt", "a", encoding="utf-8") as file:
+    best_idx = np.argmin(history.history["val_loss"])
+
+    file.write("\n\n" + "=" * 50 + "\n")
+    file.write(
+        f"MÉTRICAS DEL MEJOR MODELO (Época {best_idx}/{len(history.history['loss'])})\n"
+    )
+    file.write("=" * 50 + "\n")
+    file.write(f"Accuracy:     {history.history['accuracy'][best_idx]:.4f}\n")
+    file.write(f"Loss:         {history.history['loss'][best_idx]:.4f}\n")
+    file.write(f"Val Accuracy: {history.history['val_accuracy'][best_idx]:.4f}\n")
+    file.write(f"Val Loss:     {history.history['val_loss'][best_idx]:.4f}\n")
+
+# Se guardan las métricas de la corrida en formato JSON legible por máquina
+# (también registra tiempos, parámetros, FLOPs y hardware para el análisis
+# estadístico, de modo que este no dependa del archivo .keras)
+aistats.save_run_metrics(config, history, timing, model.count_params(), model)

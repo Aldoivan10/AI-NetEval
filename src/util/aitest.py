@@ -96,9 +96,11 @@ def print_min_max(dataset: Iterable, name="Dataset"):
 
 # Función para guardar el modelo
 def save_summary(path: Path, model: Sequential):
-    with open(path / "summary.txt", "w") as f:
-        with contextlib.redirect_stdout(f):
-            model.summary()
+    summary = path / "summary.txt"
+    if not summary.exists():
+        with open(path / "summary.txt", "w") as f:
+            with contextlib.redirect_stdout(f):
+                model.summary()
 
 
 # Funcion para evaluar el modelo
@@ -114,14 +116,20 @@ def evaluate_model(
     # Obtenemos los valores verdaderos
     y_test = np.concatenate([y.numpy() for _, y in dataset], axis=0)
 
+    # Se fijan las clases del modelo (incluida "X") para que la matriz
+    # sea constante aunque el modelo no prediga ninguna clase "X"
+    labels = np.arange(len(class_names))
+
     # Se crea la matríz de confusión
-    confussion_matrix = metrics.confusion_matrix(y_test, y_pred)
+    confussion_matrix = metrics.confusion_matrix(y_test, y_pred, labels=labels)
     # Se crea el reporte de evaluación
-    report = metrics.classification_report(y_test, y_pred, zero_division=0)
+    report = metrics.classification_report(
+        y_test, y_pred, labels=labels, zero_division=0
+    )
 
     # Se grafica la matríz de confusión
     metrics.ConfusionMatrixDisplay.from_predictions(
-        y_test, y_pred, display_labels=class_names
+        y_test, y_pred, labels=labels, display_labels=class_names
     )
     # Se guarda la matríz de confución
     plt.savefig(path / "confusion_matrix.png", dpi=300, bbox_inches="tight")

@@ -20,6 +20,10 @@ class Settings(BaseSettings):
     DATA_AUGMENTED: bool = False
     MODEL_ROOT_PATH: Path = Path("model")
     MODEL_NAME: str = "best_model.keras"
+    # Archivo JSON donde se registran las métricas de cada corrida en formato legible por máquina
+    METRICS_FILE: str = "metrics.json"
+    # Archivo donde se guardan las predicciones por imagen (y_true/y_pred) para la prueba de McNemar
+    PREDICTIONS_FILE: str = "predictions.npz"
     SRC_PATH: Path = Path("images")
     # Ancho x Alto para normalizar los exámenes escaneados
     IMG_SIZE: tuple[int, int] = (1128, 1226)
@@ -29,6 +33,8 @@ class Settings(BaseSettings):
     SEED: int = 123
     OPTIMIZER: str = "adam"
     METRICS: CommaSeparatedList = ["accuracy"]
+    # Número máximo de épocas del entrenamiento (EarlyStopping puede cortar antes)
+    EPOCHS: int = 50
 
     @computed_field
     @cached_property
@@ -42,11 +48,13 @@ class Settings(BaseSettings):
 
     @computed_field
     @cached_property
+    def MODEL_FOLDER_NAME(self) -> str:
+        return f"{self.SEED}_{self.ACTIVATION_FUNCTION}{'_augmented' if self.DATA_AUGMENTED else ''}_{self.OPTIMIZER}"
+
+    @computed_field
+    @cached_property
     def MODEL_PATH(self) -> Path:
-        if self.DATA_AUGMENTED:
-            path = self.MODEL_ROOT_PATH / f"{self.ACTIVATION_FUNCTION}_augmented"
-        else:
-            path = self.MODEL_ROOT_PATH / self.ACTIVATION_FUNCTION
+        path = self.MODEL_ROOT_PATH / self.MODEL_FOLDER_NAME
         path.mkdir(parents=True, exist_ok=True)
         return path.resolve()
 
