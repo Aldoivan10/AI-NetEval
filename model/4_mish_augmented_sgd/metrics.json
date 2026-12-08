@@ -1,0 +1,84 @@
+[
+  {
+    "type": "train",
+    "timestamp": "2026-12-07T15:40:52",
+    "config": {
+      "seed": 4,
+      "activation": "mish",
+      "optimizer": "sgd",
+      "data_augmented": true
+    },
+    "metrics": {
+      "epoch": 16,
+      "total_epochs": 32,
+      "accuracy": 0.23202301561832428,
+      "loss": 1.6008797883987427,
+      "val_accuracy": 0.23461538553237915,
+      "val_loss": 1.607195258140564
+    },
+    "epochs_trained": 32,
+    "total_time_s": 1012.706,
+    "epoch_times_s": [
+      33.755,
+      32.083,
+      31.973,
+      31.71,
+      31.785,
+      31.981,
+      32.019,
+      31.087,
+      30.926,
+      30.738,
+      31.371,
+      30.724,
+      31.392,
+      31.443,
+      31.314,
+      31.319,
+      31.733,
+      31.2,
+      31.078,
+      31.903,
+      32.114,
+      31.853,
+      31.901,
+      31.733,
+      31.159,
+      30.718,
+      30.926,
+      31.443,
+      32.378,
+      33.243,
+      31.672,
+      32.03
+    ],
+    "params": 26082949,
+    "model_size_mb": 199.075,
+    "macs_per_image": 837284640,
+    "flops_per_image": 1674569280,
+    "hardware": {
+      "gpu": null,
+      "tensorflow": "2.21.0"
+    }
+  },
+  {
+    "type": "test",
+    "timestamp": "2026-12-07T15:41:08",
+    "config": {
+      "seed": 4,
+      "activation": "mish",
+      "optimizer": "sgd",
+      "data_augmented": true
+    },
+    "n_images": 120,
+    "n_classes": 5,
+    "test_accuracy": 0.26666666666666666,
+    "inference_time_s": 0.775,
+    "inference_ms_per_image": 6.4591,
+    "throughput_images_per_s": 154.82,
+    "hardware": {
+      "gpu": null,
+      "tensorflow": "2.21.0"
+    }
+  }
+]

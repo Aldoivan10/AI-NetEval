@@ -1,0 +1,97 @@
+[
+  {
+    "type": "train",
+    "timestamp": "2026-12-07T05:40:45",
+    "config": {
+      "seed": 5,
+      "activation": "relu",
+      "optimizer": "sgd",
+      "data_augmented": true
+    },
+    "metrics": {
+      "epoch": 29,
+      "total_epochs": 45,
+      "accuracy": 0.6337488293647766,
+      "loss": 0.9826717376708984,
+      "val_accuracy": 0.9076923131942749,
+      "val_loss": 0.3143876791000366
+    },
+    "epochs_trained": 45,
+    "total_time_s": 973.988,
+    "epoch_times_s": [
+      22.903,
+      21.584,
+      21.514,
+      21.556,
+      21.626,
+      21.068,
+      21.155,
+      21.7,
+      21.058,
+      21.07,
+      21.019,
+      21.026,
+      20.981,
+      21.291,
+      20.966,
+      21.05,
+      21.064,
+      21.561,
+      21.12,
+      21.256,
+      21.281,
+      21.112,
+      21.053,
+      21.036,
+      21.014,
+      20.971,
+      21.001,
+      21.757,
+      40.247,
+      21.747,
+      21.08,
+      20.981,
+      21.02,
+      21.154,
+      20.984,
+      21.181,
+      21.01,
+      21.548,
+      21.077,
+      20.976,
+      21.134,
+      21.002,
+      21.01,
+      21.059,
+      20.983
+    ],
+    "params": 26082949,
+    "model_size_mb": 199.075,
+    "macs_per_image": 837284640,
+    "flops_per_image": 1674569280,
+    "hardware": {
+      "gpu": null,
+      "tensorflow": "2.21.0"
+    }
+  },
+  {
+    "type": "test",
+    "timestamp": "2026-12-07T05:41:00",
+    "config": {
+      "seed": 5,
+      "activation": "relu",
+      "optimizer": "sgd",
+      "data_augmented": true
+    },
+    "n_images": 120,
+    "n_classes": 5,
+    "test_accuracy": 1.0,
+    "inference_time_s": 0.405,
+    "inference_ms_per_image": 3.3748,
+    "throughput_images_per_s": 296.32,
+    "hardware": {
+      "gpu": null,
+      "tensorflow": "2.21.0"
+    }
+  }
+]

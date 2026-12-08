@@ -1,0 +1,306 @@
+
+1) RESUMEN POR CONFIGURACIÓN (agrupa corridas entre semillas)
+------------------------------------------------------------------------
+
+Configuración: mish_adam  (n = 5 corridas en 5 carpeta(s))
+  Semillas: [1, 2, 3, 4, 5]
+  Val Accuracy: 0.7077 ± 0.3868 [min 0.1846 | max 0.9923] IC95% [0.2274, 1.1880]
+  Val Loss:     2.4461 ± 4.3839 [min 0.0299 | max 10.1580] IC95% [-2.9972, 7.8894]
+  Precisión de prueba (5 evaluacion(es)): 0.7400 ± 0.3227 [min 0.2250 | max 0.9667] IC95% [0.3393, 1.1407]
+  Significancia frente al azar (binomial): p = 1.32e-69 (significativa)
+
+Configuración: mish_adamw  (n = 5 corridas en 5 carpeta(s))
+  Semillas: [1, 2, 3, 4, 5]
+  Val Accuracy: 0.8646 ± 0.2856 [min 0.3538 | max 0.9962] IC95% [0.5100, 1.2192]
+  Val Loss:     0.5560 ± 1.1808 [min 0.0210 | max 2.6682] IC95% [-0.9102, 2.0221]
+  Precisión de prueba (5 evaluacion(es)): 0.8000 ± 0.3222 [min 0.2250 | max 0.9750] IC95% [0.4000, 1.2000]
+  Significancia frente al azar (binomial): p = 2.79e-01 (no significativa)
+
+Configuración: mish_augmented_adam  (n = 5 corridas en 5 carpeta(s))
+  Semillas: [1, 2, 3, 4, 5]
+  Val Accuracy: 0.9800 ± 0.0042 [min 0.9731 | max 0.9846] IC95% [0.9748, 0.9852]
+  Val Loss:     0.0620 ± 0.0319 [min 0.0316 | max 0.1077] IC95% [0.0223, 0.1016]
+  Precisión de prueba (5 evaluacion(es)): 0.9917 ± 0.0083 [min 0.9833 | max 1.0000] IC95% [0.9813, 1.0020]
+  Significancia frente al azar (binomial): p = 1.33e-84 (significativa)
+
+Configuración: mish_augmented_adamw  (n = 5 corridas en 5 carpeta(s))
+  Semillas: [1, 2, 3, 4, 5]
+  Val Accuracy: 0.9746 ± 0.0129 [min 0.9577 | max 0.9923] IC95% [0.9586, 0.9907]
+  Val Loss:     0.0906 ± 0.0304 [min 0.0479 | max 0.1334] IC95% [0.0528, 0.1284]
+  Precisión de prueba (5 evaluacion(es)): 0.9917 ± 0.0083 [min 0.9833 | max 1.0000] IC95% [0.9813, 1.0020]
+  Significancia frente al azar (binomial): p = 1.33e-84 (significativa)
+
+Configuración: mish_augmented_sgd  (n = 5 corridas en 5 carpeta(s))
+  Semillas: [1, 2, 3, 4, 5]
+  Val Accuracy: 0.6154 ± 0.2301 [min 0.2346 | max 0.8385] IC95% [0.3297, 0.9011]
+  Val Loss:     0.9768 ± 0.3897 [min 0.5835 | max 1.6072] IC95% [0.4929, 1.4607]
+  Precisión de prueba (5 evaluacion(es)): 0.7317 ± 0.2991 [min 0.2667 | max 1.0000] IC95% [0.3603, 1.1030]
+  Significancia frente al azar (binomial): p = 6.39e-82 (significativa)
+
+Configuración: mish_sgd  (n = 5 corridas en 5 carpeta(s))
+  Semillas: [1, 2, 3, 4, 5]
+  Val Accuracy: 0.2292 ± 0.0387 [min 0.1808 | max 0.2769] IC95% [0.1812, 0.2773]
+  Val Loss:     nan ± nan [min nan | max nan] IC95% s/d
+  Precisión de prueba (5 evaluacion(es)): 0.2350 ± 0.0285 [min 0.2000 | max 0.2750] IC95% [0.1996, 0.2704]
+  Significancia frente al azar (binomial): p = 2.79e-01 (no significativa)
+
+Configuración: relu_adam  (n = 5 corridas en 5 carpeta(s))
+  Semillas: [1, 2, 3, 4, 5]
+  Val Accuracy: 0.8346 ± 0.3313 [min 0.2423 | max 0.9962] IC95% [0.4232, 1.2460]
+  Val Loss:     0.4517 ± 0.9010 [min 0.0325 | max 2.0632] IC95% [-0.6671, 1.5704]
+  Precisión de prueba (5 evaluacion(es)): 0.8083 ± 0.3273 [min 0.2250 | max 1.0000] IC95% [0.4020, 1.2147]
+  Significancia frente al azar (binomial): p = 2.01e-71 (significativa)
+
+Configuración: relu_adamw  (n = 5 corridas en 5 carpeta(s))
+  Semillas: [1, 2, 3, 4, 5]
+  Val Accuracy: 0.9777 ± 0.0189 [min 0.9462 | max 0.9962] IC95% [0.9542, 1.0012]
+  Val Loss:     0.0697 ± 0.0402 [min 0.0250 | max 0.1266] IC95% [0.0198, 0.1197]
+  Precisión de prueba (5 evaluacion(es)): 0.9700 ± 0.0162 [min 0.9417 | max 0.9833] IC95% [0.9498, 0.9902]
+  Significancia frente al azar (binomial): p = 1.52e-79 (significativa)
+
+Configuración: relu_augmented_adam  (n = 5 corridas en 5 carpeta(s))
+  Semillas: [1, 2, 3, 4, 5]
+  Val Accuracy: 0.9769 ± 0.0027 [min 0.9731 | max 0.9808] IC95% [0.9735, 0.9803]
+  Val Loss:     0.0762 ± 0.0234 [min 0.0543 | max 0.1028] IC95% [0.0471, 0.1052]
+  Precisión de prueba (5 evaluacion(es)): 0.9917 ± 0.0102 [min 0.9750 | max 1.0000] IC95% [0.9790, 1.0043]
+  Significancia frente al azar (binomial): p = 6.39e-82 (significativa)
+
+Configuración: relu_augmented_adamw  (n = 5 corridas en 5 carpeta(s))
+  Semillas: [1, 2, 3, 4, 5]
+  Val Accuracy: 0.9723 ± 0.0107 [min 0.9538 | max 0.9808] IC95% [0.9591, 0.9856]
+  Val Loss:     0.0897 ± 0.0312 [min 0.0583 | max 0.1293] IC95% [0.0510, 0.1285]
+  Precisión de prueba (5 evaluacion(es)): 0.9783 ± 0.0192 [min 0.9500 | max 1.0000] IC95% [0.9545, 1.0022]
+  Significancia frente al azar (binomial): p = 2.01e-71 (significativa)
+
+Configuración: relu_augmented_sgd  (n = 5 corridas en 5 carpeta(s))
+  Semillas: [1, 2, 3, 4, 5]
+  Val Accuracy: 0.7785 ± 0.2047 [min 0.4154 | max 0.9077] IC95% [0.5244, 1.0326]
+  Val Loss:     0.5338 ± 0.3907 [min 0.3144 | max 1.2295] IC95% [0.0487, 1.0190]
+  Precisión de prueba (5 evaluacion(es)): 0.8983 ± 0.2273 [min 0.4917 | max 1.0000] IC95% [0.6161, 1.1806]
+  Significancia frente al azar (binomial): p = 1.33e-84 (significativa)
+
+Configuración: relu_sgd  (n = 5 corridas en 5 carpeta(s))
+  Semillas: [1, 2, 3, 4, 5]
+  Val Accuracy: 0.2715 ± 0.1007 [min 0.1808 | max 0.4154] IC95% [0.1465, 0.3966]
+  Val Loss:     nan ± nan [min nan | max nan] IC95% s/d
+  Precisión de prueba (5 evaluacion(es)): 0.3583 ± 0.1611 [min 0.2250 | max 0.5833] IC95% [0.1584, 0.5583]
+  Significancia frente al azar (binomial): p = 1.29e-11 (significativa)
+
+2) COSTO COMPUTACIONAL (por carpeta de modelo)
+------------------------------------------------------------------------
+
+Configuración: mish_adam
+  1_mish_adam: 26,082,949 parámetros | 298.57 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  2_mish_adam: 26,082,949 parámetros | 298.57 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  3_mish_adam: 26,082,949 parámetros | 298.57 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  4_mish_adam: 26,082,949 parámetros | 298.57 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  5_mish_adam: 26,082,949 parámetros | 298.57 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  Corridas de entrenamiento:
+    seed 1 (época 39/50): val_acc 0.9923 | val_loss 0.0668 | 1493.1 s total, 50 épocas, 29.86 s/época
+    seed 2 (época 36/50): val_acc 0.9846 | val_loss 0.0299 | 1490.8 s total, 50 épocas, 29.82 s/época
+    seed 3 (época 0/16): val_acc 0.1846 | val_loss 10.1580 | 477.1 s total, 16 épocas, 29.82 s/época
+    seed 4 (época 1/17): val_acc 0.4000 | val_loss 1.8957 | 507.8 s total, 17 épocas, 29.87 s/época
+    seed 5 (época 21/37): val_acc 0.9769 | val_loss 0.0801 | 1115.5 s total, 37 épocas, 30.15 s/época
+    test del 2026-12-07T06:06:13: acc 0.9500 | 5.7682 ms/imagen (173.36 img/s) | 120 imágenes | CPU
+    test del 2026-12-07T06:31:23: acc 0.9667 | 5.9144 ms/imagen (169.08 img/s) | 120 imágenes | CPU
+    test del 2026-12-07T06:39:40: acc 0.2250 | 5.8481 ms/imagen (171.0 img/s) | 120 imágenes | CPU
+    test del 2026-12-07T06:48:27: acc 0.6167 | 5.8796 ms/imagen (170.08 img/s) | 120 imágenes | CPU
+    test del 2026-12-07T07:07:22: acc 0.9417 | 5.8718 ms/imagen (170.3 img/s) | 120 imágenes | CPU
+
+Configuración: mish_adamw
+  1_mish_adamw: 26,082,949 parámetros | 298.57 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  2_mish_adamw: 26,082,949 parámetros | 298.57 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  3_mish_adamw: 26,082,949 parámetros | 298.57 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  4_mish_adamw: 26,082,949 parámetros | 298.57 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  5_mish_adamw: 26,082,949 parámetros | 298.57 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  Corridas de entrenamiento:
+    seed 1 (época 27/43): val_acc 0.9962 | val_loss 0.0384 | 1299.3 s total, 43 épocas, 30.22 s/época
+    seed 2 (época 41/50): val_acc 0.9962 | val_loss 0.0210 | 1503.8 s total, 50 épocas, 30.08 s/época
+    seed 3 (época 32/48): val_acc 0.9846 | val_loss 0.0307 | 1444.2 s total, 48 épocas, 30.09 s/época
+    seed 4 (época 23/39): val_acc 0.9923 | val_loss 0.0216 | 1173.5 s total, 39 épocas, 30.09 s/época
+    seed 5 (época 1/17): val_acc 0.3538 | val_loss 2.6682 | 513.1 s total, 17 épocas, 30.18 s/época
+    test del 2026-12-07T07:29:21: acc 0.9750 | 5.9099 ms/imagen (169.21 img/s) | 120 imágenes | CPU
+    test del 2026-12-07T07:54:44: acc 0.9333 | 5.8201 ms/imagen (171.82 img/s) | 120 imágenes | CPU
+    test del 2026-12-07T08:19:08: acc 0.9167 | 5.9767 ms/imagen (167.32 img/s) | 120 imágenes | CPU
+    test del 2026-12-07T08:39:01: acc 0.9500 | 5.847 ms/imagen (171.03 img/s) | 120 imágenes | CPU
+    test del 2026-12-07T08:47:53: acc 0.2250 | 5.8313 ms/imagen (171.49 img/s) | 120 imágenes | CPU
+
+Configuración: mish_augmented_adam
+  1_mish_augmented_adam: 26,082,949 parámetros | 298.58 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  2_mish_augmented_adam: 26,082,949 parámetros | 298.58 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  3_mish_augmented_adam: 26,082,949 parámetros | 298.58 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  4_mish_augmented_adam: 26,082,949 parámetros | 298.58 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  5_mish_augmented_adam: 26,082,949 parámetros | 298.58 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  Corridas de entrenamiento:
+    seed 1 (época 46/50): val_acc 0.9846 | val_loss 0.0794 | 1703.0 s total, 50 épocas, 34.06 s/época
+    seed 2 (época 28/44): val_acc 0.9808 | val_loss 0.0352 | 1559.4 s total, 44 épocas, 35.44 s/época
+    seed 3 (época 43/50): val_acc 0.9808 | val_loss 0.0558 | 1770.2 s total, 50 épocas, 35.40 s/época
+    seed 4 (época 49/50): val_acc 0.9808 | val_loss 0.0316 | 1756.8 s total, 50 épocas, 35.14 s/época
+    seed 5 (época 21/37): val_acc 0.9731 | val_loss 0.1077 | 1317.1 s total, 37 épocas, 35.60 s/época
+    test del 2026-12-07T10:33:33: acc 0.9833 | 6.5064 ms/imagen (153.69 img/s) | 120 imágenes | CPU
+    test del 2026-12-07T10:59:57: acc 1.0000 | 6.2309 ms/imagen (160.49 img/s) | 120 imágenes | CPU
+    test del 2026-12-07T11:29:51: acc 0.9917 | 6.3909 ms/imagen (156.47 img/s) | 120 imágenes | CPU
+    test del 2026-12-07T11:59:31: acc 0.9833 | 6.4304 ms/imagen (155.51 img/s) | 120 imágenes | CPU
+    test del 2026-12-07T12:21:52: acc 1.0000 | 6.4497 ms/imagen (155.05 img/s) | 120 imágenes | CPU
+
+Configuración: mish_augmented_adamw
+  1_mish_augmented_adamw: 26,082,949 parámetros | 298.58 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  2_mish_augmented_adamw: 26,082,949 parámetros | 298.58 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  3_mish_augmented_adamw: 26,082,949 parámetros | 298.58 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  4_mish_augmented_adamw: 26,082,949 parámetros | 298.58 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  5_mish_augmented_adamw: 26,082,949 parámetros | 298.58 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  Corridas de entrenamiento:
+    seed 1 (época 22/38): val_acc 0.9808 | val_loss 0.0925 | 1357.6 s total, 38 épocas, 35.73 s/época
+    seed 2 (época 18/34): val_acc 0.9692 | val_loss 0.0849 | 1205.9 s total, 34 épocas, 35.47 s/época
+    seed 3 (época 20/36): val_acc 0.9577 | val_loss 0.0942 | 1266.5 s total, 36 épocas, 35.18 s/época
+    seed 4 (época 25/41): val_acc 0.9923 | val_loss 0.0479 | 1479.7 s total, 41 épocas, 36.09 s/época
+    seed 5 (época 39/50): val_acc 0.9731 | val_loss 0.1334 | 1785.1 s total, 50 épocas, 35.70 s/época
+    test del 2026-12-07T12:44:53: acc 1.0000 | 6.4539 ms/imagen (154.94 img/s) | 120 imágenes | CPU
+    test del 2026-12-07T13:05:20: acc 0.9833 | 6.2481 ms/imagen (160.05 img/s) | 120 imágenes | CPU
+    test del 2026-12-07T13:26:49: acc 0.9917 | 6.4479 ms/imagen (155.09 img/s) | 120 imágenes | CPU
+    test del 2026-12-07T13:51:52: acc 0.9833 | 6.4349 ms/imagen (155.4 img/s) | 120 imágenes | CPU
+    test del 2026-12-07T14:21:58: acc 1.0000 | 6.4523 ms/imagen (154.98 img/s) | 120 imágenes | CPU
+
+Configuración: mish_augmented_sgd
+  1_mish_augmented_sgd: 26,082,949 parámetros | 199.07 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  2_mish_augmented_sgd: 26,082,949 parámetros | 199.07 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  3_mish_augmented_sgd: 26,082,949 parámetros | 199.07 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  4_mish_augmented_sgd: 26,082,949 parámetros | 199.07 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  5_mish_augmented_sgd: 26,082,949 parámetros | 199.07 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  Corridas de entrenamiento:
+    seed 1 (época 37/50): val_acc 0.7423 | val_loss 0.7677 | 1549.1 s total, 50 épocas, 30.98 s/época
+    seed 2 (época 22/38): val_acc 0.6154 | val_loss 0.8876 | 1183.6 s total, 38 épocas, 31.15 s/época
+    seed 3 (época 13/29): val_acc 0.6462 | val_loss 1.0381 | 921.0 s total, 29 épocas, 31.76 s/época
+    seed 4 (época 16/32): val_acc 0.2346 | val_loss 1.6072 | 1012.7 s total, 32 épocas, 31.65 s/época
+    seed 5 (época 15/31): val_acc 0.8385 | val_loss 0.5835 | 1000.1 s total, 31 épocas, 32.26 s/época
+    test del 2026-12-07T14:48:08: acc 1.0000 | 6.2236 ms/imagen (160.68 img/s) | 120 imágenes | CPU
+    test del 2026-12-07T15:08:13: acc 0.7000 | 6.3335 ms/imagen (157.89 img/s) | 120 imágenes | CPU
+    test del 2026-12-07T15:23:55: acc 0.7000 | 6.4192 ms/imagen (155.78 img/s) | 120 imágenes | CPU
+    test del 2026-12-07T15:41:08: acc 0.2667 | 6.4591 ms/imagen (154.82 img/s) | 120 imágenes | CPU
+    test del 2026-12-07T15:58:10: acc 0.9917 | 6.1409 ms/imagen (162.84 img/s) | 120 imágenes | CPU
+
+Configuración: mish_sgd
+  1_mish_sgd: 26,082,949 parámetros | 199.06 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  2_mish_sgd: 26,082,949 parámetros | 199.06 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  3_mish_sgd: 26,082,949 parámetros | 199.06 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  4_mish_sgd: 26,082,949 parámetros | 199.06 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  5_mish_sgd: 26,082,949 parámetros | 199.06 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  Corridas de entrenamiento:
+    seed 1 (época 0/16): val_acc 0.2000 | val_loss nan | 460.3 s total, 16 épocas, 28.77 s/época
+    seed 2 (época 24/40): val_acc 0.1808 | val_loss 1.6165 | 1173.4 s total, 40 épocas, 29.34 s/época
+    seed 3 (época 25/41): val_acc 0.2500 | val_loss 1.6027 | 1237.4 s total, 41 épocas, 30.18 s/época
+    seed 4 (época 20/36): val_acc 0.2385 | val_loss 1.6010 | 1149.9 s total, 36 épocas, 31.94 s/época
+    seed 5 (época 0/16): val_acc 0.2769 | val_loss nan | 493.8 s total, 16 épocas, 30.86 s/época
+    test del 2026-12-07T08:55:53: acc 0.2250 | 5.8392 ms/imagen (171.26 img/s) | 120 imágenes | CPU
+    test del 2026-12-07T09:15:45: acc 0.2000 | 6.1877 ms/imagen (161.61 img/s) | 120 imágenes | CPU
+    test del 2026-12-07T09:36:42: acc 0.2750 | 6.2129 ms/imagen (160.95 img/s) | 120 imágenes | CPU
+    test del 2026-12-07T09:56:13: acc 0.2500 | 6.7468 ms/imagen (148.22 img/s) | 120 imágenes | CPU
+    test del 2026-12-07T10:04:48: acc 0.2250 | 6.5791 ms/imagen (152.0 img/s) | 120 imágenes | CPU
+
+Configuración: relu_adam
+  1_relu_adam: 26,082,949 parámetros | 298.57 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  2_relu_adam: 26,082,949 parámetros | 298.57 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  3_relu_adam: 26,082,949 parámetros | 298.57 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  4_relu_adam: 26,082,949 parámetros | 298.57 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  5_relu_adam: 26,082,949 parámetros | 298.57 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  Corridas de entrenamiento:
+    seed 1 (época 22/38): val_acc 0.9962 | val_loss 0.0360 | 835.4 s total, 38 épocas, 21.99 s/época
+    seed 2 (época 42/50): val_acc 0.9885 | val_loss 0.0325 | 1092.6 s total, 50 épocas, 21.85 s/época
+    seed 3 (época 27/43): val_acc 0.9808 | val_loss 0.0474 | 957.8 s total, 43 épocas, 22.27 s/época
+    seed 4 (época 1/17): val_acc 0.2423 | val_loss 2.0632 | 370.0 s total, 17 épocas, 21.76 s/época
+    seed 5 (época 20/36): val_acc 0.9654 | val_loss 0.0792 | 821.6 s total, 36 épocas, 22.82 s/época
+    test del 2026-12-06T22:57:38: acc 1.0000 | 3.2151 ms/imagen (311.04 img/s) | 120 imágenes | CPU
+    test del 2026-12-06T23:16:09: acc 0.9417 | 3.3121 ms/imagen (301.93 img/s) | 120 imágenes | CPU
+    test del 2026-12-06T23:32:26: acc 0.9250 | 3.2528 ms/imagen (307.43 img/s) | 120 imágenes | CPU
+    test del 2026-12-06T23:38:54: acc 0.2250 | 3.3294 ms/imagen (300.35 img/s) | 120 imágenes | CPU
+    test del 2026-12-06T23:52:55: acc 0.9500 | 3.2854 ms/imagen (304.38 img/s) | 120 imágenes | CPU
+
+Configuración: relu_adamw
+  1_relu_adamw: 26,082,949 parámetros | 298.57 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  2_relu_adamw: 26,082,949 parámetros | 298.57 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  3_relu_adamw: 26,082,949 parámetros | 298.57 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  4_relu_adamw: 26,082,949 parámetros | 298.57 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  5_relu_adamw: 26,082,949 parámetros | 298.57 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  Corridas de entrenamiento:
+    seed 1 (época 16/32): val_acc 0.9846 | val_loss 0.0834 | 714.6 s total, 32 épocas, 22.33 s/época
+    seed 2 (época 21/37): val_acc 0.9962 | val_loss 0.0250 | 823.6 s total, 37 épocas, 22.26 s/época
+    seed 3 (época 16/32): val_acc 0.9462 | val_loss 0.1266 | 727.2 s total, 32 épocas, 22.72 s/época
+    seed 4 (época 28/44): val_acc 0.9846 | val_loss 0.0378 | 978.9 s total, 44 épocas, 22.25 s/época
+    seed 5 (época 26/42): val_acc 0.9769 | val_loss 0.0757 | 932.1 s total, 42 épocas, 22.19 s/época
+    test del 2026-12-07T00:05:08: acc 0.9750 | 3.3876 ms/imagen (295.19 img/s) | 120 imágenes | CPU
+    test del 2026-12-07T00:19:10: acc 0.9750 | 3.3206 ms/imagen (301.15 img/s) | 120 imágenes | CPU
+    test del 2026-12-07T00:31:36: acc 0.9750 | 3.2275 ms/imagen (309.84 img/s) | 120 imágenes | CPU
+    test del 2026-12-07T00:48:14: acc 0.9417 | 3.197 ms/imagen (312.79 img/s) | 120 imágenes | CPU
+    test del 2026-12-07T01:04:04: acc 0.9833 | 3.2428 ms/imagen (308.38 img/s) | 120 imágenes | CPU
+
+Configuración: relu_augmented_adam
+  1_relu_augmented_adam: 26,082,949 parámetros | 298.58 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  2_relu_augmented_adam: 26,082,949 parámetros | 298.58 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  3_relu_augmented_adam: 26,082,949 parámetros | 298.58 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  4_relu_augmented_adam: 26,082,949 parámetros | 298.58 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  5_relu_augmented_adam: 26,082,949 parámetros | 298.58 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  Corridas de entrenamiento:
+    seed 1 (época 21/37): val_acc 0.9731 | val_loss 0.1028 | 820.6 s total, 37 épocas, 22.18 s/época
+    seed 2 (época 36/50): val_acc 0.9769 | val_loss 0.0683 | 1104.7 s total, 50 épocas, 22.09 s/época
+    seed 3 (época 20/36): val_acc 0.9769 | val_loss 0.0543 | 811.0 s total, 36 épocas, 22.53 s/época
+    seed 4 (época 21/37): val_acc 0.9808 | val_loss 0.0561 | 822.9 s total, 37 épocas, 22.24 s/época
+    seed 5 (época 38/50): val_acc 0.9769 | val_loss 0.0994 | 1103.7 s total, 50 épocas, 22.07 s/época
+    test del 2026-12-07T02:15:25: acc 0.9750 | 3.2283 ms/imagen (309.76 img/s) | 120 imágenes | CPU
+    test del 2026-12-07T02:34:08: acc 0.9917 | 3.3384 ms/imagen (299.54 img/s) | 120 imágenes | CPU
+    test del 2026-12-07T02:47:58: acc 1.0000 | 3.2545 ms/imagen (307.27 img/s) | 120 imágenes | CPU
+    test del 2026-12-07T03:02:00: acc 1.0000 | 3.2996 ms/imagen (303.07 img/s) | 120 imágenes | CPU
+    test del 2026-12-07T03:20:43: acc 0.9917 | 3.2826 ms/imagen (304.64 img/s) | 120 imágenes | CPU
+
+Configuración: relu_augmented_adamw
+  1_relu_augmented_adamw: 26,082,949 parámetros | 298.58 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  2_relu_augmented_adamw: 26,082,949 parámetros | 298.58 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  3_relu_augmented_adamw: 26,082,949 parámetros | 298.58 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  4_relu_augmented_adamw: 26,082,949 parámetros | 298.58 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  5_relu_augmented_adamw: 26,082,949 parámetros | 298.58 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  Corridas de entrenamiento:
+    seed 1 (época 23/39): val_acc 0.9808 | val_loss 0.0817 | 874.4 s total, 39 épocas, 22.42 s/época
+    seed 2 (época 16/32): val_acc 0.9538 | val_loss 0.1293 | 719.3 s total, 32 épocas, 22.48 s/época
+    seed 3 (época 35/50): val_acc 0.9769 | val_loss 0.0583 | 1120.7 s total, 50 épocas, 22.41 s/época
+    seed 4 (época 32/48): val_acc 0.9731 | val_loss 0.0645 | 1080.9 s total, 48 épocas, 22.52 s/época
+    seed 5 (época 34/50): val_acc 0.9769 | val_loss 0.1150 | 1117.8 s total, 50 épocas, 22.36 s/época
+    test del 2026-12-07T03:35:36: acc 0.9750 | 3.1831 ms/imagen (314.16 img/s) | 120 imágenes | CPU
+    test del 2026-12-07T03:47:54: acc 1.0000 | 3.2899 ms/imagen (303.96 img/s) | 120 imágenes | CPU
+    test del 2026-12-07T04:06:53: acc 0.9750 | 3.2093 ms/imagen (311.59 img/s) | 120 imágenes | CPU
+    test del 2026-12-07T04:25:13: acc 0.9917 | 3.2452 ms/imagen (308.15 img/s) | 120 imágenes | CPU
+    test del 2026-12-07T04:44:10: acc 0.9500 | 3.3898 ms/imagen (295.0 img/s) | 120 imágenes | CPU
+
+Configuración: relu_augmented_sgd
+  1_relu_augmented_sgd: 26,082,949 parámetros | 199.07 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  2_relu_augmented_sgd: 26,082,949 parámetros | 199.07 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  3_relu_augmented_sgd: 26,082,949 parámetros | 199.07 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  4_relu_augmented_sgd: 26,082,949 parámetros | 199.07 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  5_relu_augmented_sgd: 26,082,949 parámetros | 199.07 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  Corridas de entrenamiento:
+    seed 1 (época 11/27): val_acc 0.8346 | val_loss 0.3646 | 574.9 s total, 27 épocas, 21.29 s/época
+    seed 2 (época 12/28): val_acc 0.8615 | val_loss 0.4181 | 596.9 s total, 28 épocas, 21.32 s/época
+    seed 3 (época 11/27): val_acc 0.8731 | val_loss 0.3426 | 572.9 s total, 27 épocas, 21.22 s/época
+    seed 4 (época 12/28): val_acc 0.4154 | val_loss 1.2295 | 598.2 s total, 28 épocas, 21.37 s/época
+    seed 5 (época 29/45): val_acc 0.9077 | val_loss 0.3144 | 974.0 s total, 45 épocas, 21.64 s/época
+    test del 2026-12-07T04:54:03: acc 1.0000 | 3.2659 ms/imagen (306.19 img/s) | 120 imágenes | CPU
+    test del 2026-12-07T05:04:19: acc 1.0000 | 3.2853 ms/imagen (304.39 img/s) | 120 imágenes | CPU
+    test del 2026-12-07T05:14:10: acc 1.0000 | 3.2172 ms/imagen (310.83 img/s) | 120 imágenes | CPU
+    test del 2026-12-07T05:24:27: acc 0.4917 | 3.2613 ms/imagen (306.63 img/s) | 120 imágenes | CPU
+    test del 2026-12-07T05:41:00: acc 1.0000 | 3.3748 ms/imagen (296.32 img/s) | 120 imágenes | CPU
+
+Configuración: relu_sgd
+  1_relu_sgd: 26,082,949 parámetros | 199.06 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  2_relu_sgd: 26,082,949 parámetros | 199.06 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  3_relu_sgd: 26,082,949 parámetros | 199.06 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  4_relu_sgd: 26,082,949 parámetros | 199.06 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  5_relu_sgd: 26,082,949 parámetros | 199.06 MB | 837,284,640 MACs/imagen | 1,674,569,280 FLOPs/imagen
+  Corridas de entrenamiento:
+    seed 1 (época 24/40): val_acc 0.4154 | val_loss 1.2104 | 836.2 s total, 40 épocas, 20.90 s/época
+    seed 2 (época 14/30): val_acc 0.1808 | val_loss 1.6172 | 631.3 s total, 30 épocas, 21.04 s/época
+    seed 3 (época 26/42): val_acc 0.2538 | val_loss 1.6024 | 880.1 s total, 42 épocas, 20.96 s/época
+    seed 4 (época 0/16): val_acc 0.1808 | val_loss nan | 330.6 s total, 16 épocas, 20.67 s/época
+    seed 5 (época 16/32): val_acc 0.3269 | val_loss 1.4005 | 671.9 s total, 32 épocas, 21.00 s/época
+    test del 2026-12-07T01:18:19: acc 0.5833 | 3.3035 ms/imagen (302.71 img/s) | 120 imágenes | CPU
+    test del 2026-12-07T01:29:08: acc 0.2583 | 3.323 ms/imagen (300.93 img/s) | 120 imágenes | CPU
+    test del 2026-12-07T01:44:07: acc 0.2500 | 3.237 ms/imagen (308.93 img/s) | 120 imágenes | CPU
+    test del 2026-12-07T01:49:56: acc 0.2250 | 3.2186 ms/imagen (310.7 img/s) | 120 imágenes | CPU
+    test del 2026-12-07T02:01:26: acc 0.4750 | 3.2767 ms/imagen (305.18 img/s) | 120 imágenes | CPU
