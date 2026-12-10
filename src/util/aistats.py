@@ -1,15 +1,11 @@
 from pathlib import Path
 from numpy.typing import NDArray
 
-import datetime
-import json
 import re
 import time
 import numpy as np
-import tensorflow as tf
 from scipy import stats as sps
-from keras import Sequential, callbacks, layers
-from config.settings import Settings, config
+from keras import callbacks
 
 
 # Nivel de significancia estándar utilizado en todas las pruebas
@@ -41,50 +37,11 @@ class TimingCallback(callbacks.Callback):
         self.epoch_times.append(elapsed)
         self.total += elapsed
 
+    def total_time(self):
+        return round(self.total, 3)
 
-# Función para obtener la información del hardware donde corre TensorFlow
-def get_hardware() -> dict:
-    # Por cada GPU se intenta obtener el nombre comercial del dispositivo
-    gpus = []
-    for gpu in tf.config.list_physical_devices("GPU"):
-        details = tf.config.experimental.get_device_details(gpu)
-        gpus.append(details.get("device_name", gpu.name))
-    return {"gpu": gpus if gpus else None, "tensorflow": tf.__version__}
-
-
-# Función para interpretar la configuración a partir del nombre de la carpeta del modelo
-# (estructura: {seed}_{función de activación}_{augmented}?_{optimizador})
-def parse_folder_config(folder: str) -> dict:
-    parts = folder.split("_")
-    # La semilla puede no ser numérica en carpetas con nombres personalizados
-    try:
-        seed = int(parts[0])
-    except ValueError:
-        seed = 0
-    # El aumento de datos se indica con la etiqueta "augmented"
-    augmented = "augmented" in parts
-    if augmented:
-        index = parts.index("augmented")
-        activation = "_".join(parts[1:index])
-        optimizer = "_".join(parts[index + 1 :])
-    else:
-        activation = "_".join(parts[1:-1])
-        optimizer = parts[-1]
-    return {
-        "seed": seed,
-        "activation": activation,
-        "optimizer": optimizer,
-        "data_augmented": augmented,
-    }
-
-
-# Función para generar la clave de agrupación de una configuración (sin la semilla)
-def config_key(config: dict) -> str:
-    return (
-        f"{config['activation']}"
-        f"{'_augmented' if config['data_augmented'] else ''}"
-        f"_{config['optimizer']}"
-    )
+    def epoch_time(self):
+        return np.round(np.average(self.epoch_times), 3)
 
 
 # Función para extraer los bloques "MÉTRICAS DEL MEJOR MODELO" de un summary.txt
@@ -170,9 +127,7 @@ def mcnemar_test(y_true_a, y_pred_a, y_true_b, y_pred_b) -> dict:
     # Estadístico chi cuadrado con corrección por continuidad (McNemar clásico)
     statistic = (abs(b - c) - 1) ** 2 / (b + c) if (b + c) > 0 else 0.0
     # Prueba binomial exacta de dos colas (recomendada para tablas pequeñas)
-    p_exact = (
-        float(sps.binomtest(min(b, c), b + c, 0.5).pvalue) if (b + c) > 0 else 1.0
-    )
+    p_exact = float(sps.binomtest(min(b, c), b + c, 0.5).pvalue) if (b + c) > 0 else 1.0
     p_chi2 = float(sps.chi2.sf(statistic, df=1)) if (b + c) > 0 else 1.0
     return {
         "b_acierta_a_falla_b": b,
@@ -234,138 +189,3 @@ def compare_runs(runs_a: list[float], runs_b: list[float]) -> dict:
         "tamano_efecto": float(effect),
         "significativo": bool(test.pvalue < ALPHA),
     }
-
-
-# Función para calcular el costo computacional de una inferencia analíticamente
-# (MACs y FLOPs; una multiplicación-acumulación equivale a 2 operaciones flotantes)
-def estimate_flops(model: Sequential) -> dict:
-    macs = 0.0
-    # Se requiere un modelo construido (con capa Input definida)
-    if not model.inputs:
-        raise ValueError(
-            "El modelo debe estar construido con una capa Input para estimar FLOPs"
-        )
-    # Se recorren las capas calculando su forma de salida analíticamente,
-    # sin necesidad de ejecutarlas (Keras 3: compute_output_shape)
-    shape = model.inputs[0].shape
-    for layer in model.layers:
-        out_shape = layer.compute_output_shape(shape)
-        out = out_shape[1:] if isinstance(out_shape, tuple) else None
-        in_ch = shape[-1] if shape[-1] is not None else None
-        if out and in_ch is not None and all(dim is not None for dim in out):
-            elements = int(np.prod(out))
-            if isinstance(layer, layers.Conv2D):
-                kernel = layer.kernel_size
-                # MACs = alto * ancho * canales_salida * kernel² * canales_entrada
-                macs += elements * kernel[0] * kernel[1] * in_ch
-            elif isinstance(layer, layers.Dense):
-                # MACs = unidades * entradas
-                macs += layer.units * in_ch
-            elif isinstance(layer, (layers.MaxPool2D, layers.AveragePooling2D)):
-                # ~1 operación por elemento de salida (costo despreciable)
-                macs += elements
-            elif isinstance(layer, layers.BatchNormalization):
-                # Escala y desplazamiento por elemento (costo despreciable)
-                macs += elements * 2
-            elif isinstance(layer, (layers.ReLU, layers.Activation)):
-                # Una operación por elemento (costo despreciable)
-                macs += elements
-        # La forma de salida de esta capa es la entrada de la siguiente
-        shape = out_shape
-    return {"macs_per_image": int(macs), "flops_per_image": int(2 * macs)}
-
-
-# Función interna para agregar un registro a metrics.json de una carpeta de modelo
-def _append_record(path: Path, record: dict) -> None:
-    records: list = []
-    if path.exists():
-        with open(path, encoding="utf-8") as file:
-            records = json.load(file)
-    records.append(record)
-    with open(path, "w", encoding="utf-8") as file:
-        json.dump(records, file, indent=2, ensure_ascii=False)
-
-
-# Función para guardar las métricas de una corrida de entrenamiento en el archivo
-# de métricas (también registra tiempos, parámetros, FLOPs y hardware, con lo que
-# el análisis posterior no depende del .keras)
-def save_run_metrics(config: Settings, history, timing: TimingCallback, params: int, model: Sequential | None = None) -> dict:
-    hist = history.history
-    best_idx = int(np.argmin(hist["val_loss"]))
-    model_size = config.MODEL.stat().st_size / (1024 * 1024) if config.MODEL.exists() else None
-    # Costo de la arquitectura de inferencia calculado con el modelo construido
-    inference_cost: dict | None = None
-    if model is not None:
-        try:
-            inference_cost = estimate_flops(model)
-        except ValueError:
-            inference_cost = None
-    record: dict = {
-        "type": "train",
-        "timestamp": datetime.datetime.now().isoformat(timespec="seconds"),
-        "config": {
-            "seed": config.SEED,
-            "activation": config.ACTIVATION_FUNCTION,
-            "optimizer": config.OPTIMIZER,
-            "data_augmented": config.DATA_AUGMENTED,
-        },
-        "metrics": {
-            "epoch": best_idx,
-            "total_epochs": len(hist["loss"]),
-            "accuracy": float(hist["accuracy"][best_idx]),
-            "loss": float(hist["loss"][best_idx]),
-            "val_accuracy": float(hist["val_accuracy"][best_idx]),
-            "val_loss": float(hist["val_loss"][best_idx]),
-        },
-        "epochs_trained": len(hist["loss"]),
-        "total_time_s": round(timing.total, 3),
-        "epoch_times_s": [round(value, 3) for value in timing.epoch_times],
-        "params": int(params),
-        "model_size_mb": round(model_size, 3) if model_size else None,
-        "macs_per_image": inference_cost["macs_per_image"] if inference_cost else None,
-        "flops_per_image": inference_cost["flops_per_image"] if inference_cost else None,
-        "hardware": get_hardware(),
-    }
-    _append_record(config.MODEL_PATH / config.METRICS_FILE, record)
-    return record
-
-
-# Función para guardar las métricas de una evaluación en prueba en metrics.json
-def record_test_metrics(config: Settings, n_images: int, test_accuracy: float, n_classes: int, inference_time_s: float) -> dict:
-    record: dict = {
-        "type": "test",
-        "timestamp": datetime.datetime.now().isoformat(timespec="seconds"),
-        "config": {
-            "seed": config.SEED,
-            "activation": config.ACTIVATION_FUNCTION,
-            "optimizer": config.OPTIMIZER,
-            "data_augmented": config.DATA_AUGMENTED,
-        },
-        "n_images": n_images,
-        "n_classes": n_classes,
-        "test_accuracy": float(test_accuracy),
-        "inference_time_s": round(inference_time_s, 3),
-        "inference_ms_per_image": round(inference_time_s / n_images * 1000, 4),
-        "throughput_images_per_s": round(n_images / inference_time_s, 2),
-        "hardware": get_hardware(),
-    }
-    _append_record(config.MODEL_PATH / config.METRICS_FILE, record)
-    return record
-
-
-# Función para cargar todos los registros de una carpeta de modelo
-def load_records(model_dir: Path) -> dict:
-    records: dict = {"train": [], "test": []}
-    metrics_file = model_dir / config.METRICS_FILE
-    if metrics_file.exists():
-        with open(metrics_file, encoding="utf-8") as file:
-            for record in json.load(file):
-                records.setdefault(record.get("type", "train"), []).append(record)
-    else:
-        # Corridas antiguas: se extraen los bloques del summary.txt
-        folder_config = parse_folder_config(model_dir.name)
-        for run in parse_summary_txt(model_dir / "summary.txt"):
-            records["train"].append(
-                {"config": folder_config, "metrics": run, "legacy": True}
-            )
-    return records

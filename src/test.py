@@ -6,7 +6,6 @@ import numpy as np
 import tensorflow as tf
 import time
 from util import aitest
-from util import aistats
 from keras import models, preprocessing
 
 # Cargamos el modelo ya entrenado
@@ -30,33 +29,29 @@ if test_ds and model:
 
     # Se realizan las predicciones
     predictions = model.predict(test_ds)
-    # Se obtienen las respuestas verdaderas y se guardan las predicciones por
-    # imagen (necesarias para la prueba de McNemar en el análisis estadístico)
+    # Obtenemos los valores verdaderos
     y_test: NDArray = np.concatenate([y.numpy() for _, y in test_ds], axis=0)
+    # Obtenemos las predicciones
     y_pred: NDArray = np.argmax(predictions, axis=1)
-    np.savez(
-        config.MODEL_PATH / config.PREDICTIONS_FILE, y_true=y_test, y_pred=y_pred
-    )
     # Se obtienen las respuestas
     results: NDArray = class_names[np.argmax(predictions, axis=1)]
-
-    # Se avalua el modelo, recall, f1, etc
-    aitest.evaluate_model(model, predictions, class_names, test_ds, config.MODEL_PATH)
-    # Se guardan las predicciones como imágen
-    aitest.save_predictions(test_ds, results, config.MODEL_PATH)
-
     # Se mide el tiempo de inferencia (la pasada anterior sirvió de calentamiento)
     start = time.perf_counter()
     _ = model.predict(test_ds, verbose=0)
-    inference_time = time.perf_counter() - start
-    # Se registra la evaluación en prueba junto con su costo de inferencia
-    aistats.record_test_metrics(
-        config,
-        n_images=len(y_test),
-        test_accuracy=float(np.mean(y_test == y_pred)),
-        n_classes=len(class_names),
-        inference_time_s=inference_time,
+    # Se avalua el modelo, recall, f1, etc
+    aitest.evaluate_model(
+        model,
+        y_pred,
+        y_test,
+        time.perf_counter() - start,
+        class_names,
+        config.MODEL_PATH,
     )
+    # Se guardan las predicciones como imágen
+    aitest.save_predictions(model, test_ds, results, config.MODEL_PATH)
+
+    if config.JUST_TEST_DATASET:
+        exit(1)
 
     ################################################################################
     ### Predecir un DATASET por batches                                          ###
@@ -69,7 +64,7 @@ if test_ds and model:
         # Obtener las predicciones para todo el batch
         results = class_names[np.argmax(predictions, axis=1)]
         # Mostramos los resultados por batch
-        # aitest.show_responses(batch, results)
+        aitest.show_responses(batch, results)
 
     ################################################################################
     ### Predecir una IMAGEN                                                      ###
@@ -81,7 +76,7 @@ if test_ds and model:
         config.TEST_PATH / "A" / "A_1.jpg", color_mode="grayscale"
     )
     # Mostramos la imagen (Solo para pruebas)
-    # img.show()
+    img.show()
     # Conertimos la imagen en un arreglo numpy
     img = np.array(img)
     # Incrementammos una dimension (esta dimensión indica el número de batch)

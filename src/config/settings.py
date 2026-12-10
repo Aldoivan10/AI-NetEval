@@ -20,6 +20,7 @@ class Settings(BaseSettings):
     DATA_AUGMENTED: bool = False
     MODEL_ROOT_PATH: Path = Path("model")
     MODEL_NAME: str = "best_model.keras"
+    JUST_TEST_DATASET: bool = True
     # Archivo JSON donde se registran las métricas de cada corrida en formato legible por máquina
     METRICS_FILE: str = "metrics.json"
     # Archivo donde se guardan las predicciones por imagen (y_true/y_pred) para la prueba de McNemar

@@ -16,5 +16,6 @@ dependencies = [
 dev = [
     "matplotlib>=3.10.9",
     "scikit-learn>=1.8.0",
+    "tf-keras-vis>=0.8.7",
     "ty>=0.0.35",
 ]
