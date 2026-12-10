@@ -12,7 +12,11 @@ import tensorflow as tf
 from sklearn import metrics
 import matplotlib.pyplot as plt
 from PIL import ImageDraw, Image
-from keras import Sequential
+from tf_keras_vis.scorecam import Scorecam
+from tf_keras_vis.utils.scores import CategoricalScore
+from config.settings import config
+from keras import Model, Sequential, activations
+from keras.layers import Activation
 
 
 # Función para generar una sequencia
@@ -106,16 +110,14 @@ def save_summary(path: Path, model: Sequential):
 # Funcion para evaluar el modelo
 def evaluate_model(
     model: Sequential,
-    predictions: NDArray,
+    y_pred: NDArray,
+    y_test: NDArray,
+    execution_time: int | float,
     class_names: NDArray,
-    dataset: tf.data.Dataset,
     path: Path,
 ):
-    # Obtenemos las predicciones
-    y_pred = np.argmax(predictions, axis=1)
-    # Obtenemos los valores verdaderos
-    y_test = np.concatenate([y.numpy() for _, y in dataset], axis=0)
-
+    # Se guardan las predicciones para la prueba de McNemar en el análisis estadístico
+    np.savez(config.MODEL_PATH / config.PREDICTIONS_FILE, y_true=y_test, y_pred=y_pred)
     # Se fijan las clases del modelo (incluida "X") para que la matriz
     # sea constante aunque el modelo no prediga ninguna clase "X"
     labels = np.arange(len(class_names))
@@ -140,6 +142,14 @@ def evaluate_model(
     save_summary(path, model)
     # Se agregan las evaluaciones
     with open(path / "summary.txt", "a") as f:
+        f.write("=" * 88 + "\n")
+        f.write(f" Inference time (s):               {round(execution_time, 3)}\n")
+        f.write(
+            f" Inference time per image (ms):    {round(execution_time / len(y_test) * 1000, 4)}\n"
+        )
+        f.write(
+            f" Throughput per images (s):        {round(len(y_test) / execution_time, 3)}\n"
+        )
         f.write(f"\nConfusion matrix: \n\n {confussion_matrix}")
         f.write(f"\n\n {report}")
 
@@ -166,8 +176,24 @@ def show_responses(batch: List[MatLike], predictions: NDArray, cols: int = 10):
     plt.show()
 
 
-# Función para guardar todas las predicciones realizadas
-def save_predictions(dataset: tf.data.Dataset, predictions: NDArray, path: Path):
+# Función modifier que reemplaza la activación softmax de las capas por linear
+# (equivale a tf_keras_vis.utils.model_modifiers.ReplaceToLinear,
+# pero compatible con Keras 3)
+def replace_to_linear(cloned_model):
+    for layer in cloned_model.layers:
+        if hasattr(layer, "activation") and layer.activation == activations.softmax:
+            layer.activation = activations.linear
+
+
+# Función para guardar todas las predicciones realizadas junto con sus mapas
+# de atención Faster-ScoreCAM
+def save_predictions(
+    model: Sequential,
+    dataset: tf.data.Dataset,
+    predictions: NDArray,
+    path: Path,
+    max_N: int = 10,
+):
     # Obtenemos las imágenes en un solo batch
     unbatched = dataset.unbatch()
     # Total de imágenes
@@ -179,25 +205,108 @@ def save_predictions(dataset: tf.data.Dataset, predictions: NDArray, path: Path)
     # Indice de la imagen actual
     index = 1
 
-    # Se inicializa la figura
-    plt.figure(figsize=(3 * cols, 3 * rows))
+    # Se crea el objeto Scorecam (Faster-ScoreCAM cuando max_N > 0)
+    # (clone=True evita reemplazar el softmax del modelo original)
+    scorecam = Scorecam(model, model_modifier=replace_to_linear, clone=True)
 
-    # Por cada imagen-predicción
-    for (img, _), pred in zip(dataset.unbatch(), predictions):
-        # Ajusta la cuadrícula de subgráficas
-        plt.subplot(rows, cols, index)
-        # Se muestra la imágen
-        plt.imshow(img.numpy().squeeze(), cmap="gray")
-        # Se muestra su predicción
-        plt.title(pred, fontsize=30)
-        # Ocultar los ejes
-        plt.axis("off")
-        # Se aumenta el índice
-        index = index + 1
+    # La capa de atención es la activación del último bloque convolucional
+    # (salida post ReLU, como la de block5_conv3 del ejemplo de VGG16)
+    penultimate_layer = max(
+        i
+        for i, layer in enumerate(model.layers)
+        if isinstance(layer, Activation) and len(layer.output.shape) == 4
+    )
+
+    # Se inicializa la figura de predicciones y la de mapas de atención
+    figure = plt.figure(figsize=(3 * cols, 3 * rows))
+    figure_cam = plt.figure(figsize=(3 * cols, 3 * rows))
+
+    # Por cada batch del dataset
+    for batch, _ in dataset:
+        # Indices de las clases predichas del batch
+        indices = np.argmax(model(batch), axis=1).tolist()
+        # Se generan los heatmaps Faster-ScoreCAM del batch
+        cam = scorecam(
+            CategoricalScore(indices),
+            batch.numpy(),
+            penultimate_layer,
+            seek_penultimate_conv_layer=False,
+            max_N=max_N,
+        )
+        # Por cada imagen y su mapa de atención
+        for img, heatmap in zip(batch, cam):
+            # Ajusta la cuadrícula de subgráficas
+            ax = figure.add_subplot(rows, cols, index)
+            # Se muestra la imágen
+            ax.imshow(img.numpy().squeeze(), cmap="gray")
+            # Se muestra su predicción
+            ax.set_title(predictions[index - 1], fontsize=30)
+            # Ocultar los ejes
+            ax.axis("off")
+
+            # Ajusta la cuadrícula de subgráficas
+            ax = figure_cam.add_subplot(rows, cols, index)
+            # Se muestra la imágen
+            ax.imshow(img.numpy().squeeze(), cmap="gray")
+            # Se superpone el mapa de atención
+            ax.imshow(heatmap.squeeze(), cmap="jet", alpha=0.5)
+            # Se muestra su predicción
+            ax.set_title(predictions[index - 1], fontsize=30)
+            # Ocultar los ejes
+            ax.axis("off")
+            # Se aumenta el índice
+            index = index + 1
 
     # Ajusta los espacios entre subgráficas
-    plt.tight_layout()
+    figure.tight_layout()
+    figure_cam.tight_layout()
     # Se guarda las predicciones
-    plt.savefig(path / "predictions.png", dpi=300, bbox_inches="tight")
+    figure.savefig(path / "predictions.png", dpi=300, bbox_inches="tight")
+    # Se guarda los mapas de atención
+    figure_cam.savefig(path / "faster_scorecam.png", dpi=300, bbox_inches="tight")
     # Se limpia el layout
-    plt.close()
+    plt.close(figure)
+    plt.close(figure_cam)
+
+
+# Función para guardar los mapas de características de cada bloque convolucional
+def save_feature_maps(
+    model: Sequential, dataset: tf.data.Dataset, path: Path, cols: int = 8
+):
+    # Obtenemos la activación de cada bloque convolucional (post ReLU)
+    layers = [
+        layer
+        for layer in model.layers
+        if isinstance(layer, Activation) and len(layer.output.shape) == 4
+    ]
+    # Creamos un modelo que devuelve la salida de todos los bloques
+    feature_model = Model(model.inputs, [layer.output for layer in layers])
+    # Obtenemos una imagen de muestra del dataset
+    img = next(iter(dataset.unbatch().map(lambda x, _: x).take(1)))
+    # Se calculan los mapas de características de cada bloque
+    maps = feature_model(tf.expand_dims(img, 0), training=False)
+
+    # Se inicializa la figura (una fila por bloque, una columna por canal)
+    figure, axs = plt.subplots(len(maps), cols, figsize=(3 * cols, 3 * len(maps)))
+
+    # Por cada fila de subgráficas y su bloque
+    for row, (block, ax_row) in enumerate(zip(maps, axs)):
+        # Por cada canal del bloque
+        for col, ax in enumerate(ax_row):
+            # Se muestra el mapa del canal (imshow lo normaliza min-max)
+            ax.imshow(block[0, ..., col].numpy(), cmap="viridis")
+            # Se titula el primer canal con el nombre del bloque
+            if col == 0:
+                ax.set_title(
+                    f"Bloque {row + 1}: {block.shape[1]}x{block.shape[2]}x{block.shape[3]}",
+                    fontsize=16,
+                )
+            # Ocultar los ejes
+            ax.axis("off")
+
+    # Ajusta los espacios entre subgráficas
+    figure.tight_layout()
+    # Se guardan los mapas de características
+    figure.savefig(path / "feature_maps.png", dpi=300, bbox_inches="tight")
+    # Se limpia el layout
+    plt.close(figure)

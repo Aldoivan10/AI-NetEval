@@ -32,37 +32,58 @@ validation_ds = validation_ds.cache().prefetch(buffer_size=tf.data.AUTOTUNE)
 img = aiutil.get_first_img(train_ds)
 # Creamos el modelo
 model = keras.Sequential(
-    [keras.layers.Input(shape=img.shape)]
+    [keras.layers.Input(shape=img.shape)]  # Entrada en escala de grises (1 canal)
     + (
         [
+            # Aumento de datos
             keras.layers.RandomTranslation(
-                0.1, 0.1, fill_mode="constant", fill_value=255
+                0.15, 0.15, fill_mode="constant", fill_value=255
             ),
-            keras.layers.RandomRotation(0.1, fill_mode="constant", fill_value=255),
-            keras.layers.RandomZoom(0.1, fill_mode="constant", fill_value=255),
-            keras.layers.RandomBrightness(0.1),
-            keras.layers.RandomContrast(0.1),
+            keras.layers.RandomRotation(0.15, fill_mode="constant", fill_value=255),
+            keras.layers.RandomZoom(0.15, fill_mode="constant", fill_value=255),
+            keras.layers.RandomBrightness(0.15),
+            keras.layers.RandomContrast(0.15),
+            # Normalizacion
             keras.layers.Rescaling(1.0 / 255),
         ]
         if config.DATA_AUGMENTED
         else [keras.layers.Rescaling(1.0 / 255)]
     )
     + [
-        keras.layers.Conv2D(32, 3, activation=config.ACTIVATION_FUNCTION),
+        # Invertir los colores
+        keras.layers.Rescaling(scale=-1.0, offset=1.0),
+        # Bloque 1: 256x256 -> 128x128 (Detecta bordes del alveolo y trazos básicos)
+        keras.layers.Conv2D(16, 3, use_bias=False, padding="same"),
         keras.layers.BatchNormalization(),
+        keras.layers.Activation(config.ACTIVATION_FUNCTION),
         keras.layers.MaxPool2D(),
-        keras.layers.Conv2D(64, 3, activation=config.ACTIVATION_FUNCTION),
+        # Bloque 2: 128x128 -> 64x64 (Detecta curvaturas y rellenos parciales)
+        keras.layers.Conv2D(32, 3, use_bias=False, padding="same"),
         keras.layers.BatchNormalization(),
+        keras.layers.Activation(config.ACTIVATION_FUNCTION),
         keras.layers.MaxPool2D(),
-        keras.layers.Conv2D(128, 3, activation=config.ACTIVATION_FUNCTION),
+        # Bloque 3: 64x64 -> 32x32 (Detecta patrones de tachado vs relleno sólido)
+        keras.layers.Conv2D(64, 3, use_bias=False, padding="same"),
         keras.layers.BatchNormalization(),
+        keras.layers.Activation(config.ACTIVATION_FUNCTION),
         keras.layers.MaxPool2D(),
-        keras.layers.Conv2D(256, 3, activation=config.ACTIVATION_FUNCTION),
+        # Bloque 4: 32x32 -> 16x16 (Representación global de la marca)
+        keras.layers.Conv2D(128, 3, use_bias=False, padding="same"),
         keras.layers.BatchNormalization(),
+        keras.layers.Activation(config.ACTIVATION_FUNCTION),
         keras.layers.MaxPool2D(),
+        # Bloque 5: 16x16 -> 8x8 (Reduce el tamaño antes del Flatten)
+        keras.layers.Conv2D(64, (3, 3), use_bias=False, padding="same"),
+        keras.layers.BatchNormalization(),
+        keras.layers.Activation(config.ACTIVATION_FUNCTION),
+        keras.layers.MaxPooling2D(),
+        # Porque la posición importa (Si es clasificacion sencilla y no importan posiciones GlobalAveragePooling2D)
         keras.layers.Flatten(),
-        keras.layers.Dense(512, activation=config.ACTIVATION_FUNCTION),
-        keras.layers.Dropout(0.5),
+        # Clasificación para 5 clases (A, B, C, D, X)
+        keras.layers.Dense(64, use_bias=False),
+        keras.layers.BatchNormalization(),
+        keras.layers.Activation(config.ACTIVATION_FUNCTION),
+        keras.layers.Dropout(0.3),
         keras.layers.Dense(len(class_names), activation="softmax"),
     ]
 )
@@ -83,7 +104,7 @@ logger = keras.callbacks.CSVLogger(config.MODEL_PATH / "train.log")
 # Callback para medir el tiempo que tarda cada época de entrenamiento
 timing = aistats.TimingCallback()
 # Entrenamos el modelo
-history = model.fit(
+meta = model.fit(
     train_ds,
     validation_data=validation_ds,
     epochs=config.EPOCHS,
@@ -92,23 +113,23 @@ history = model.fit(
 )
 # Guardamos el historial (Solo para revisiones)
 with open(config.MODEL_PATH / "history.json", "w") as file:
-    json.dump(history.history, file)
+    json.dump(meta.history, file)
 
 # Se guarda los resultados del mejor modelo (Solo para revisiones)
 with open(config.MODEL_PATH / "summary.txt", "a", encoding="utf-8") as file:
-    best_idx = np.argmin(history.history["val_loss"])
+    best_idx = np.argmin(meta.history["val_loss"])
 
-    file.write("\n\n" + "=" * 50 + "\n")
-    file.write(
-        f"MÉTRICAS DEL MEJOR MODELO (Época {best_idx}/{len(history.history['loss'])})\n"
-    )
-    file.write("=" * 50 + "\n")
-    file.write(f"Accuracy:     {history.history['accuracy'][best_idx]:.4f}\n")
-    file.write(f"Loss:         {history.history['loss'][best_idx]:.4f}\n")
-    file.write(f"Val Accuracy: {history.history['val_accuracy'][best_idx]:.4f}\n")
-    file.write(f"Val Loss:     {history.history['val_loss'][best_idx]:.4f}\n")
+    file.write("=" * 88 + "\n")
+    file.write(f" Total epochs:         {config.EPOCHS}\n")
+    file.write(f" Train epochs:         {len(meta.history['loss'])}\n")
+    file.write(f" Best epoch (model):   {best_idx}\n")
+    file.write(f" Train time (s):       {timing.total_time()}\n")
+    file.write(f" Epoch time avg (s):   {timing.epoch_time()}\n")
+    file.write("=" * 88 + "\n")
+    file.write(f" Accuracy:       {meta.history['accuracy'][best_idx]:.4f}\n")
+    file.write(f" Loss:           {meta.history['loss'][best_idx]:.4f}\n")
+    file.write(f" Val accuracy:   {meta.history['val_accuracy'][best_idx]:.4f}\n")
+    file.write(f" Val loss:       {meta.history['val_loss'][best_idx]:.4f}\n")
 
-# Se guardan las métricas de la corrida en formato JSON legible por máquina
-# (también registra tiempos, parámetros, FLOPs y hardware para el análisis
-# estadístico, de modo que este no dependa del archivo .keras)
-aistats.save_run_metrics(config, history, timing, model.count_params(), model)
+# Se guardan los mapas de características de cada bloque (Solo para revisiones)
+aitest.save_feature_maps(model, validation_ds, config.MODEL_PATH)
