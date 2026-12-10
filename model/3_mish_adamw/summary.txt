@@ -67,3 +67,38 @@ Model: "sequential"
  Total params: 434,581 (1.66 MB)
  Trainable params: 433,845 (1.65 MB)
  Non-trainable params: 736 (2.88 KB)
+========================================================================================
+ Total epochs:         100
+ Train epochs:         41
+ Best epoch (model):   25
+ Train time (s):       533.848
+ Epoch time avg (s):   13.021
+========================================================================================
+ Accuracy:       0.9962
+ Loss:           0.0162
+ Val accuracy:   0.9923
+ Val loss:       0.0201
+========================================================================================
+ Inference time (s):               0.228
+ Inference time per image (ms):    1.9001
+ Throughput per images (s):        526.276
+
+Confusion matrix: 
+
+ [[27  0  0  0  0]
+ [ 1 31  0  0  0]
+ [ 0  0 35  0  1]
+ [ 0  0  1 24  0]
+ [ 0  0  0  0  0]]
+
+               precision    recall  f1-score   support
+
+           0       0.96      1.00      0.98        27
+           1       1.00      0.97      0.98        32
+           2       0.97      0.97      0.97        36
+           3       1.00      0.96      0.98        25
+           4       0.00      0.00      0.00         0
+
+    accuracy                           0.97       120
+   macro avg       0.79      0.78      0.78       120
+weighted avg       0.98      0.97      0.98       120

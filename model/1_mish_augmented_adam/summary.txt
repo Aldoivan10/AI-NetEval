@@ -89,20 +89,18 @@ Model: "sequential"
  Loss:           0.2312
  Val accuracy:   0.9885
  Val loss:       0.0709
-========================================================================================
- Inference time (s):               0.21
- Inference time per image (ms):    1.7489
- Throughput per images (s):        571.784
-
-Confusion matrix: 
-
- [[26  1  0  0  0]
+========================================= Time =========================================
+ Inference time (s):               0.203
+ Inference time per image (ms):    1.6904
+ Throughput per images (s):        591.588
+=================================== Confusion matrix ===================================
+[[26  1  0  0  0]
  [ 0 32  0  0  0]
  [ 0  0 35  0  1]
  [ 0  0  0 25  0]
  [ 0  0  0  0  0]]
-
-               precision    recall  f1-score   support
+======================================= Metrics ========================================
+              precision    recall  f1-score   support
 
            0       1.00      0.96      0.98        27
            1       0.97      1.00      0.98        32

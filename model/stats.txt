@@ -1,0 +1,118 @@
+========================================================================================
+ ANÁLISIS ESTADÍSTICO — 60 corridas (α = 0.05)
+========================================================================================
+
+--- Media / desviación / mín / máx por configuración -------------------------
+  activation optimizer augmented      metrica  n      media  desviacion     minimo      maximo                  ic95
+        mish      adam      base val_accuracy  5   0.830000    0.352206   0.200000    0.992308      [0.3927, 1.2673]
+        mish      adam      base     val_loss  5   0.396511    0.803432   0.020769    1.833391     [-0.6011, 1.3941]
+        mish      adam      base   train_time  5 611.159800  254.569945 207.275000  807.964000  [295.0695, 927.2501]
+        mish      adam      base   epoch_time  5  13.359400    0.469518  12.864000   14.027000    [12.7764, 13.9424]
+        mish      adam      base inference_ms  5   2.022580    0.127052   1.878200    2.170300      [1.8648, 2.1803]
+        mish      adam      base   throughput  5 495.972400   30.915892 460.765000  532.438000  [457.5852, 534.3596]
+        mish      adam       aug val_accuracy  5   0.991538    0.005015   0.984615    0.996154      [0.9853, 0.9978]
+        mish      adam       aug     val_loss  5   0.042619    0.026490   0.016293    0.071513      [0.0097, 0.0755]
+        mish      adam       aug   train_time  5 759.598000  311.424175 455.695000 1236.492000 [372.9138, 1146.2822]
+        mish      adam       aug   epoch_time  5  13.423000    0.339074  12.871000   13.716000    [13.0020, 13.8440]
+        mish      adam       aug inference_ms  5   1.925420    0.189922   1.690400    2.190200      [1.6896, 2.1612]
+        mish      adam       aug   throughput  5 523.409400   51.378945 456.574000  591.588000  [459.6140, 587.2048]
+        mish     adamw      base val_accuracy  5   0.989231    0.003218   0.984615    0.992308      [0.9852, 0.9932]
+        mish     adamw      base     val_loss  5   0.030334    0.010005   0.020114    0.045565      [0.0179, 0.0428]
+        mish     adamw      base   train_time  5 656.465000  209.376838 499.013000 1019.858000  [396.4893, 916.4407]
+        mish     adamw      base   epoch_time  5  13.081400    0.286671  12.795000   13.419000    [12.7255, 13.4373]
+        mish     adamw      base inference_ms  5   1.827800    0.097794   1.708200    1.909400      [1.7064, 1.9492]
+        mish     adamw      base   throughput  5 548.383400   29.951444 523.717000  585.412000  [511.1938, 585.5730]
+        mish     adamw       aug val_accuracy  5   0.983846    0.010320   0.969231    0.992308      [0.9710, 0.9967]
+        mish     adamw       aug     val_loss  5   0.049580    0.030228   0.023850    0.087562      [0.0120, 0.0871]
+        mish     adamw       aug   train_time  5 783.492600  209.974031 445.438000  987.647000 [522.7754, 1044.2098]
+        mish     adamw       aug   epoch_time  5  13.384400    0.276217  13.101000   13.717000    [13.0414, 13.7274]
+        mish     adamw       aug inference_ms  5   1.861640    0.110276   1.713300    1.952600      [1.7247, 1.9986]
+        mish     adamw       aug   throughput  5 538.716400   32.807033 512.129000  583.669000  [497.9811, 579.4517]
+        mish       sgd      base val_accuracy  5   0.995385    0.006320   0.984615    1.000000      [0.9875, 1.0032]
+        mish       sgd      base     val_loss  5   0.013265    0.005528   0.008332    0.022199      [0.0064, 0.0201]
+        mish       sgd      base   train_time  5 731.027200  159.045723 574.601000  996.941000  [533.5459, 928.5085]
+        mish       sgd      base   epoch_time  5  13.183400    0.271870  12.781000   13.490000    [12.8458, 13.5210]
+        mish       sgd      base inference_ms  5   1.908140    0.180668   1.712200    2.103200      [1.6838, 2.1325]
+        mish       sgd      base   throughput  5 527.852200   50.035161 475.460000  584.043000  [465.7253, 589.9791]
+        mish       sgd       aug val_accuracy  5   0.980769    0.004711   0.973077    0.984615      [0.9749, 0.9866]
+        mish       sgd       aug     val_loss  5   0.054361    0.015343   0.036201    0.078183      [0.0353, 0.0734]
+        mish       sgd       aug   train_time  5 679.008000  174.844264 531.029000  968.451000  [461.9102, 896.1058]
+        mish       sgd       aug   epoch_time  5  13.473200    0.404503  13.030000   13.979000    [12.9709, 13.9755]
+        mish       sgd       aug inference_ms  5   1.944560    0.067507   1.880400    2.059400      [1.8607, 2.0284]
+        mish       sgd       aug   throughput  5 514.734200   17.284083 485.578000  531.802000  [493.2732, 536.1952]
+        relu      adam      base val_accuracy  5   0.992308    0.002720   0.988462    0.996154      [0.9889, 0.9957]
+        relu      adam      base     val_loss  5   0.020714    0.008888   0.010364    0.030379      [0.0097, 0.0317]
+        relu      adam      base   train_time  5 584.061600  211.372841 374.845000  928.446000  [321.6076, 846.5156]
+        relu      adam      base   epoch_time  5   9.388400    0.174044   9.143000    9.572000      [9.1723, 9.6045]
+        relu      adam      base inference_ms  5   1.664140    0.092134   1.578700    1.802600      [1.5497, 1.7785]
+        relu      adam      base   throughput  5 602.350000   32.356903 554.764000  633.433000  [562.1736, 642.5264]
+        relu      adam       aug val_accuracy  5   0.982308    0.007976   0.973077    0.992308      [0.9724, 0.9922]
+        relu      adam       aug     val_loss  5   0.044973    0.017657   0.033526    0.075668      [0.0230, 0.0669]
+        relu      adam       aug   train_time  5 535.362400  186.236247 367.545000  849.920000  [304.1196, 766.6052]
+        relu      adam       aug   epoch_time  5   9.654600    0.285810   9.189000    9.895000     [9.2997, 10.0095]
+        relu      adam       aug inference_ms  5   1.615400    0.138189   1.417000    1.794800      [1.4438, 1.7870]
+        relu      adam       aug   throughput  5 622.765600   54.677656 557.163000  705.729000  [554.8743, 690.6569]
+        relu     adamw      base val_accuracy  5   0.991538    0.006320   0.980769    0.996154      [0.9837, 0.9994]
+        relu     adamw      base     val_loss  5   0.028783    0.013131   0.016503    0.050263      [0.0125, 0.0451]
+        relu     adamw      base   train_time  5 416.055600   36.194744 373.117000  461.295000  [371.1139, 460.9973]
+        relu     adamw      base   epoch_time  5   9.434600    0.265302   9.084000    9.705000      [9.1052, 9.7640]
+        relu     adamw      base inference_ms  5   1.593900    0.049091   1.518800    1.635300      [1.5329, 1.6549]
+        relu     adamw      base   throughput  5 627.875000   19.717143 611.511000  658.410000  [603.3929, 652.3571]
+        relu     adamw       aug val_accuracy  5   0.992308    0.002720   0.988462    0.996154      [0.9889, 0.9957]
+        relu     adamw       aug     val_loss  5   0.030925    0.009296   0.021646    0.042914      [0.0194, 0.0425]
+        relu     adamw       aug   train_time  5 737.004800  205.424261 544.685000  986.866000  [481.9369, 992.0727]
+        relu     adamw       aug   epoch_time  5   9.566000    0.314284   9.232000    9.894000      [9.1758, 9.9562]
+        relu     adamw       aug inference_ms  5   1.587720    0.151450   1.421700    1.771400      [1.3997, 1.7758]
+        relu     adamw       aug   throughput  5 634.455800   60.732080 564.522000  703.387000  [559.0470, 709.8646]
+        relu       sgd      base val_accuracy  5   0.996154    0.004711   0.988462    1.000000      [0.9903, 1.0020]
+        relu       sgd      base     val_loss  5   0.012866    0.009549   0.004670    0.028153      [0.0010, 0.0247]
+        relu       sgd      base   train_time  5 523.735200   99.979824 431.911000  677.254000  [399.5939, 647.8765]
+        relu       sgd      base   epoch_time  5   9.374600    0.149306   9.190000    9.539000      [9.1892, 9.5600]
+        relu       sgd      base inference_ms  5   1.638380    0.075716   1.594500    1.770600      [1.5444, 1.7324]
+        relu       sgd      base   throughput  5 611.346800   26.782245 564.785000  627.165000  [578.0923, 644.6013]
+        relu       sgd       aug val_accuracy  5   0.985385    0.003218   0.980769    0.988462      [0.9814, 0.9894]
+        relu       sgd       aug     val_loss  5   0.046864    0.017271   0.030816    0.075500      [0.0254, 0.0683]
+        relu       sgd       aug   train_time  5 514.374000   44.804868 451.168000  562.474000  [458.7414, 570.0066]
+        relu       sgd       aug   epoch_time  5   9.595800    0.264361   9.329000    9.888000      [9.2676, 9.9240]
+        relu       sgd       aug inference_ms  5   1.638760    0.073860   1.588700    1.767300      [1.5471, 1.7305]
+        relu       sgd       aug   throughput  5 611.167200   26.185734 565.820000  629.451000  [578.6533, 643.6811]
+
+--- Comparación por corridas (pareado por semilla) ---------------------------
+       metrica activation_a activation_b optimizer augmented     delta                 test  estadistico  p_valor ganador                                                                              observaciones
+  val_accuracy         relu         mish      adam      base  0.162308     Wilcoxon pareada     0.000000 0.250000         Sin evidencia de diferencia entre relu y mish (p=0.2500 >= α=0.05): no se puede afirmar...
+      val_loss         relu         mish      adam      base -0.375797     Wilcoxon pareada     2.000000 0.187500         Sin evidencia de diferencia entre relu y mish (p=0.1875 >= α=0.05): no se puede afirmar...
+  val_accuracy         relu         mish      adam       aug -0.009231 t de Student pareada    -1.809071 0.144703         Sin evidencia de diferencia entre relu y mish (p=0.1447 >= α=0.05): no se puede afirmar...
+      val_loss         relu         mish      adam       aug  0.002354 t de Student pareada     0.128761 0.903762         Sin evidencia de diferencia entre relu y mish (p=0.9038 >= α=0.05): no se puede afirmar...
+  val_accuracy         relu         mish     adamw      base  0.002308 t de Student pareada     0.801779 0.467607         Sin evidencia de diferencia entre relu y mish (p=0.4676 >= α=0.05): no se puede afirmar...
+      val_loss         relu         mish     adamw      base -0.001551 t de Student pareada    -0.190665 0.858074         Sin evidencia de diferencia entre relu y mish (p=0.8581 >= α=0.05): no se puede afirmar...
+  val_accuracy         relu         mish     adamw       aug  0.008462     Wilcoxon pareada     0.000000 0.500000         Sin evidencia de diferencia entre relu y mish (p=0.5000 >= α=0.05): no se puede afirmar...
+      val_loss         relu         mish     adamw       aug -0.018654 t de Student pareada    -1.783671 0.149045         Sin evidencia de diferencia entre relu y mish (p=0.1490 >= α=0.05): no se puede afirmar...
+  val_accuracy         relu         mish       sgd      base  0.000769     Wilcoxon pareada     0.000000 1.000000         Sin evidencia de diferencia entre relu y mish (p=1.0000 >= α=0.05): no se puede afirmar...
+      val_loss         relu         mish       sgd      base -0.000399 t de Student pareada    -0.191243 0.857651         Sin evidencia de diferencia entre relu y mish (p=0.8577 >= α=0.05): no se puede afirmar...
+  val_accuracy         relu         mish       sgd       aug  0.004615 t de Student pareada     3.207141 0.032678    relu Significativo (p=0.0327 < α=0.05): relu supera a mish (Δ=+0.0046; mayor es mejor) (cohe...
+      val_loss         relu         mish       sgd       aug -0.007498 t de Student pareada    -1.532435 0.200182         Sin evidencia de diferencia entre relu y mish (p=0.2002 >= α=0.05): no se puede afirmar...
+
+--- Comparación por imagen del test (McNemar / Cochran) ----------------------
+              metrica activation_a activation_b optimizer augmented                          test  estadistico  p_valor ganador                                                                              observaciones
+  aciertos por imagen         relu         mish      adam      base McNemar exacta (120 imágenes)            0      1.0         Sin evidencia de diferencia entre relu y mish (p=1.0000 >= α=0.05): 1 imagen donde relu...
+  aciertos por imagen         relu         mish      adam       aug McNemar exacta (120 imágenes)            0      1.0                                                   relu y mish acertaron en las mismas 120 imágenes
+  aciertos por imagen         relu         mish     adamw      base McNemar exacta (120 imágenes)            2      0.5         Sin evidencia de diferencia entre relu y mish (p=0.5000 >= α=0.05): 2 imágenes donde re...
+  aciertos por imagen         relu         mish     adamw       aug McNemar exacta (120 imágenes)            1      1.0         Sin evidencia de diferencia entre relu y mish (p=1.0000 >= α=0.05): 1 imagen donde relu...
+  aciertos por imagen         relu         mish       sgd      base McNemar exacta (120 imágenes)            2      0.5         Sin evidencia de diferencia entre relu y mish (p=0.5000 >= α=0.05): 2 imágenes donde re...
+  aciertos por imagen         relu         mish       sgd       aug McNemar exacta (120 imágenes)            0      1.0                                                   relu y mish acertaron en las mismas 120 imágenes
+
+--- Top 3 modelos (ranking compuesto) ----------------------------------------
+  rank  seed activation optimizer augmented  score  test_accuracy  test_f1  test_precision  test_recall  val_accuracy  val_loss
+    1°     1       mish       sgd      base  5.875         1.0000   1.0000          1.0000       1.0000        0.9962    0.0104
+    2°     4       mish       sgd      base  8.750         0.9917   0.9917          0.9919       0.9917        1.0000    0.0106
+    3°     5       relu      adam      base  9.125         0.9917   0.9958          1.0000       0.9917        0.9962    0.0104
+  Observación: score = promedio de los rangos (1° mejor) sobre test_accuracy,
+   test_f1, val_accuracy y val_loss (invertida, menor es mejor); un score menor
+   indica el mejor modelo global entre las 60 corridas.
+--- Notas --------------------------------------------------------------------
+ - Las semillas definen la división train/validación: las configuraciones con la
+   misma semilla comparten el mismo split y por eso las pruebas son pareadas.
+ - Con pocas semillas (n=5) la potencia estadística es limitada: interpreta la
+   significancia junto al tamaño de efecto y los intervalos de confianza.
+ - p >= α no demuestra que dos configuraciones sean iguales, solo que no hay
+   evidencia suficiente para afirmar que difieren con esta muestra.
