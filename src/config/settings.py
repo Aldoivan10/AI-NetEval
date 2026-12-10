@@ -32,6 +32,8 @@ class Settings(BaseSettings):
     IMG_CONTOUR_TARGET_SIZE: int = 600
     # Semilla aleatoria para controlar la mezcla de los datos y la división entre conjuntos
     SEED: int = 123
+    # Nivel de significancia de los test estadísticos (0.05 = 5% de riesgo de falso positivo)
+    SIGNIFICANCE_LEVEL: float = 0.05
     OPTIMIZER: str = "adam"
     METRICS: CommaSeparatedList = ["accuracy"]
     # Número máximo de épocas del entrenamiento (EarlyStopping puede cortar antes)

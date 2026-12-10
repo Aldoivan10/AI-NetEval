@@ -1,8 +1,10 @@
-from typing import List, Tuple
+from pathlib import Path
+from typing import Any, List, Tuple
 from numpy.typing import NDArray
 
 import cv2
 import imutils
+import json
 import numpy as np
 import tensorflow as tf
 from PIL import Image, ImageDraw
@@ -148,3 +150,9 @@ def draw_frame(img: Image.Image, color: int = 255, thickness: int = 20):
     drawer = ImageDraw.Draw(img)
     # Dibujamos el marco
     drawer.line([(0, 0), (w, 0), (w, h), (0, h), (0, 0)], fill=color, width=thickness)
+
+
+# Función para escribir un objeto Python como JSON en un archivo
+def write_json(path: Path, content: Any) -> None:
+    with open(path, "w", encoding="utf-8") as file:
+        json.dump(content, file)

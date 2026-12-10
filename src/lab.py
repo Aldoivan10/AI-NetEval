@@ -1,5 +1,7 @@
 from config.settings import config
+from util import aistats
 
+import argparse
 import os
 import subprocess
 import sys
@@ -46,6 +48,16 @@ def run_step(script: str, env: dict[str, str]) -> int:
 
 # Función para ejecutar el lote completo de experimentos y el análisis final
 def main():
+    # "all": entrena y evalúa todas las corridas y luego analiza;
+    # "stats": solo ejecuta el análisis estadístico sobre las corridas ya existentes
+    parser = argparse.ArgumentParser()
+    parser.add_argument("mode", nargs="?", default="all", choices=["all", "stats"])
+    arguments = parser.parse_args()
+
+    if arguments.mode == "stats":
+        aistats.run_analysis(config.MODEL_ROOT_PATH)
+        return 0
+
     for seed in SEEDS:
         for experiment in EXPERIMENTS:
             env = build_env(experiment, seed)
@@ -56,6 +68,9 @@ def main():
             )
             run_step("train", env)
             run_step("test", env)
+
+    # Análisis estadístico al finalizar las corridas
+    aistats.run_analysis(config.MODEL_ROOT_PATH)
 
 
 # ===============  Ejecución del script  ===============

@@ -2,9 +2,7 @@ from util import aitest
 from util import aiutil
 from util import aistats
 from config.settings import config
-import numpy as np
 
-import json
 import keras
 import tensorflow as tf
 
@@ -111,25 +109,14 @@ meta = model.fit(
     validation_batch_size=32,
     callbacks=[stopping, logger, best, timing],
 )
-# Guardamos el historial (Solo para revisiones)
-with open(config.MODEL_PATH / "history.json", "w") as file:
-    json.dump(meta.history, file)
+# Guardamos el historial del entrenamiento (Solo para revisiones)
+aiutil.write_json(config.MODEL_PATH / "history.json", meta.history)
 
-# Se guarda los resultados del mejor modelo (Solo para revisiones)
-with open(config.MODEL_PATH / "summary.txt", "a", encoding="utf-8") as file:
-    best_idx = np.argmin(meta.history["val_loss"])
+# Graficamos el historial del entrenamiento marcando el mejor modelo (Solo para revisiones)
+aitest.plot_history(config.MODEL_PATH, meta.history)
 
-    file.write("=" * 88 + "\n")
-    file.write(f" Total epochs:         {config.EPOCHS}\n")
-    file.write(f" Train epochs:         {len(meta.history['loss'])}\n")
-    file.write(f" Best epoch (model):   {best_idx}\n")
-    file.write(f" Train time (s):       {timing.total_time()}\n")
-    file.write(f" Epoch time avg (s):   {timing.epoch_time()}\n")
-    file.write("=" * 88 + "\n")
-    file.write(f" Accuracy:       {meta.history['accuracy'][best_idx]:.4f}\n")
-    file.write(f" Loss:           {meta.history['loss'][best_idx]:.4f}\n")
-    file.write(f" Val accuracy:   {meta.history['val_accuracy'][best_idx]:.4f}\n")
-    file.write(f" Val loss:       {meta.history['val_loss'][best_idx]:.4f}\n")
+# Se guardan los resultados del mejor modelo (Solo para revisiones)
+aitest.save_results(config.MODEL_PATH, meta.history, timing)
 
 # Se guardan los mapas de características de cada bloque (Solo para revisiones)
 aitest.save_feature_maps(model, validation_ds, config.MODEL_PATH)

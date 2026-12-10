@@ -15,8 +15,11 @@ from PIL import ImageDraw, Image
 from tf_keras_vis.scorecam import Scorecam
 from tf_keras_vis.utils.scores import CategoricalScore
 from config.settings import config
+from util import aistats
 from keras import Model, Sequential, activations
 from keras.layers import Activation
+
+plt.style.use("pacoty.mplstyle")
 
 
 # Función para generar una sequencia
@@ -107,6 +110,102 @@ def save_summary(path: Path, model: Sequential):
                 model.summary()
 
 
+# Función para graficar el historial del entrenamiento con el estilo del proyecto
+def plot_history(path: Path, history: dict) -> None:
+    # Épocas del mejor modelo: mínimo val_loss (como ModelCheckpoint) y máximo val_acc
+    min_val_loss_epoch = int(np.argmin(history["val_loss"])) + 1
+    max_val_acc_epoch = int(np.argmax(history["val_accuracy"])) + 1
+    # Épocas en base 1 para el eje
+    epochs = range(1, len(history["loss"]) + 1)
+    # Se calcula el offset de la anotación según el rango de la pérdida
+    loss_range = max(history["val_loss"]) - min(history["val_loss"]) or 1.0
+
+    # Se inicializa la figura (una gráfica para la pérdida y una para la accuracy)
+    figure, (loss_axis, accuracy_axis) = plt.subplots(1, 2, figsize=(14, 5))
+
+    # ==================  GRÁFICO DE PÉRDIDA  ==================
+    loss_axis.plot(epochs, history["loss"], label="Entrenamiento", linewidth=2)
+    loss_axis.plot(epochs, history["val_loss"], label="Validación", linewidth=2)
+    # Línea punteada en el mínimo de val_loss (época del mejor modelo)
+    loss_axis.axhline(
+        y=min(history["val_loss"]),
+        color="orange",
+        linestyle="--",
+        linewidth=1,
+        label=f"Mín. val_loss = {min(history['val_loss']):.4f} (época {min_val_loss_epoch})",
+    )
+    # Anotación del valor final de val_loss
+    loss_axis.annotate(
+        f"{history['val_loss'][-1]:.4f}",
+        xy=(len(history["val_loss"]), history["val_loss"][-1]),
+        xytext=(
+            len(history["val_loss"]) - 2.5,
+            history["val_loss"][-1] + 0.15 * loss_range,
+        ),
+        arrowprops=dict(arrowstyle="->", color="orange", lw=2),
+        fontsize=10,
+        color="orange",
+        fontweight="bold",
+    )
+    loss_axis.set_title("Evolución de la pérdida")
+    loss_axis.set_xlabel("Épocas")
+    loss_axis.set_ylabel("Pérdida (entropía cruzada categórica)")
+    loss_axis.legend(loc="upper right")
+    loss_axis.grid(True, linestyle=":", alpha=0.6)
+
+    # ==================  GRÁFICO DE PRECISIÓN  ==================
+    accuracy_axis.plot(epochs, history["accuracy"], label="Entrenamiento", linewidth=2)
+    accuracy_axis.plot(epochs, history["val_accuracy"], label="Validación", linewidth=2)
+    # Línea punteada en el valor máximo de la precisión de validación
+    accuracy_axis.axhline(
+        y=max(history["val_accuracy"]),
+        color="green",
+        linestyle="--",
+        linewidth=1,
+        label=f"Máx. val_acc = {max(history['val_accuracy']):.4f} (época {max_val_acc_epoch})",
+    )
+    # Anotación del valor final de val_accuracy
+    accuracy_axis.annotate(
+        f"{history['val_accuracy'][-1]:.4f}",
+        xy=(len(history["val_accuracy"]), history["val_accuracy"][-1]),
+        xytext=(len(history["val_accuracy"]) - 6, history["val_accuracy"][-1] - 0.15),
+        arrowprops=dict(arrowstyle="->", color="green", lw=2),
+        fontsize=10,
+        color="green",
+        fontweight="bold",
+    )
+    accuracy_axis.set_title("Evolución de la precisión")
+    accuracy_axis.set_xlabel("Épocas")
+    accuracy_axis.set_ylabel("Precisión")
+    accuracy_axis.legend(loc="lower right")
+    accuracy_axis.grid(True, linestyle=":", alpha=0.6)
+
+    # Ajusta los espacios entre subgráficas
+    figure.tight_layout()
+    # Se guarda el historial del entrenamiento
+    figure.savefig(path / "history.png", dpi=300, bbox_inches="tight")
+    # Se limpia el layout
+    plt.close(figure)
+
+
+# Función para agregar los resultados del entrenamiento al summary.txt
+def save_results(path: Path, history: dict, timing: aistats.TimingCallback) -> None:
+    # Época con el mejor modelo: menor error de validación (como ModelCheckpoint)
+    best = int(np.argmin(history["val_loss"])) + 1
+    with open(path / "summary.txt", "a", encoding="utf-8") as file:
+        file.write("=" * 40 + " Epochs " + "=" * 40 + "\n")
+        file.write(f" Total epochs:         {config.EPOCHS}\n")
+        file.write(f" Train epochs:         {len(history['loss'])}\n")
+        file.write(f" Best epoch (model):   {best}\n")
+        file.write(f" Train time (s):       {timing.total_time()}\n")
+        file.write(f" Epoch time avg (s):   {timing.epoch_time()}\n")
+        file.write("=" * 39 + " Results " + "=" * 40 + "\n")
+        file.write(f" Accuracy:       {history['accuracy'][best - 1]:.4f}\n")
+        file.write(f" Loss:           {history['loss'][best - 1]:.4f}\n")
+        file.write(f" Val accuracy:   {history['val_accuracy'][best - 1]:.4f}\n")
+        file.write(f" Val loss:       {history['val_loss'][best - 1]:.4f}\n")
+
+
 # Funcion para evaluar el modelo
 def evaluate_model(
     model: Sequential,
@@ -142,7 +241,7 @@ def evaluate_model(
     save_summary(path, model)
     # Se agregan las evaluaciones
     with open(path / "summary.txt", "a") as f:
-        f.write("=" * 88 + "\n")
+        f.write("=" * 41 + " Time " + "=" * 41 + "\n")
         f.write(f" Inference time (s):               {round(execution_time, 3)}\n")
         f.write(
             f" Inference time per image (ms):    {round(execution_time / len(y_test) * 1000, 4)}\n"
@@ -150,8 +249,10 @@ def evaluate_model(
         f.write(
             f" Throughput per images (s):        {round(len(y_test) / execution_time, 3)}\n"
         )
-        f.write(f"\nConfusion matrix: \n\n {confussion_matrix}")
-        f.write(f"\n\n {report}")
+        f.write("=" * 35 + " Confusion matrix " + "=" * 35 + "\n")
+        f.write(f"{confussion_matrix}\n")
+        f.write("=" * 39 + " Metrics " + "=" * 40 + "\n")
+        f.write(f"{report}")
 
 
 # Funcion para agregar las imágenes a un plot
